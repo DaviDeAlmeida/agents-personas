@@ -18,10 +18,14 @@ Antes de começar, identifique o contexto da tarefa e carregue as skills corresp
 | Contexto da tarefa | Skill |
 | --- | --- |
 | Qualquer criação ou mudança de UI | `frontend-design` e `web-design-guidelines` (obrigatórias) |
-| Planejamento de nova feature | `feature-concept` (ver [RULES.md](./RULES.md)) |
-| Banco de dados, SQL, migrations, Drizzle | skill de Postgres |
-| Next.js (rotas, server components, build) | skill de Next.js |
-| Componentes e hooks React | skill de React |
+| Executar uma spec (`./specs/<nome>.md`) | `implement-me` |
+| Planejamento ou refinamento de feature | `feature-concept` (ver [RULES.md](./RULES.md)) |
+| Testes e desenvolvimento orientado a testes | `tdd` |
+| Banco de dados, SQL, migrations, Drizzle | `supabase-postgres-best-practices` |
+| Next.js (rotas, server components, build) | `next-best-practices` |
+| Componentes e hooks React | `vercel-react-best-practices` |
+| Componentes shadcn/ui | `shadcn` |
+| Testes end-to-end | `playwright` |
 | Copywriting (textos de interface e marketing) | skill de copy |
 | Textos públicos indexáveis (páginas, metadados) | skill de SEO |
 
@@ -38,3 +42,4 @@ Se o contexto não estiver na tabela, procure uma skill que cubra o assunto ante
 | [DEVELOPMENT.md](./DEVELOPMENT.md) | Princípios de código, camadas, módulos, testes, o11y, a11y |
 | [QA.md](./QA.md) | Comandos de lint, tipagem, testes e build |
 | [RULES.md](./RULES.md) | Fluxo de trabalho: plano, execução e relatório final |
+| [SKILLS.md](./SKILLS.md) | Skills instaladas no projeto e comandos de instalação |

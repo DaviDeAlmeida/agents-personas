@@ -2,6 +2,8 @@
 
 Fluxo de trabalho obrigatório para qualquer tarefa de desenvolvimento.
 
+As specs ficam em `./specs/<nome-da-spec>.md`. Para executar uma spec seguindo todo este fluxo, use a skill `implement-me` com o nome da spec.
+
 ## 1. Antes de desenvolver: plano
 
 1. Use a skill `feature-concept` para fazer todas as perguntas necessárias até entender de forma completa e precisa o que deve ser implementado.
