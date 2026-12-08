@@ -1,3 +1,9 @@
+# AGENTS.md
+
+A documentação do projeto para agentes de código e pessoas fica em [`.docs/`](./.docs/).
+
+**Antes de qualquer tarefa, leia [`.docs/AGENTS.md`](./.docs/AGENTS.md)**. Ele indica a ordem de leitura dos demais documentos, as skills de cada contexto e as regras obrigatórias.
+
 <!-- BEGIN:turborepo-agent-rules -->
 
 # This is NOT the Turborepo you know

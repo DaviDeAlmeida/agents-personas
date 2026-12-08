@@ -1,0 +1,28 @@
+# Regras
+
+Fluxo de trabalho obrigatório para qualquer tarefa de desenvolvimento.
+
+## 1. Antes de desenvolver: plano
+
+1. Use a skill `feature-concept` para fazer todas as perguntas necessárias até entender de forma completa e precisa o que deve ser implementado.
+2. Escreva o plano e salve em `./plans/<nome-da-spec>-plan.md`.
+3. Só comece a implementação depois que o plano estiver salvo.
+
+## 2. Durante o desenvolvimento
+
+- Siga [DEVELOPMENT.md](./DEVELOPMENT.md) e, em tarefas de UI, [DESIGN.md](./DESIGN.md) e [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md).
+- Use as skills indicadas em [AGENTS.md](./AGENTS.md) para o contexto da tarefa.
+
+## 3. Antes de concluir: verificação
+
+- Execute todas as verificações de [QA.md](./QA.md).
+
+## 4. Ao final de cada interação: relatório
+
+Apresente, nesta ordem:
+
+1. **Decisões arquiteturais** tomadas.
+2. **Racional** de cada decisão, implementação ou mudança.
+3. **Arquivos modificados** (criados, alterados e removidos).
+4. **Bibliotecas instaladas** (nome e versão).
+5. **Passos manuais de QA** para validar a tarefa.
