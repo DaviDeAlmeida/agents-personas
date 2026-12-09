@@ -1,6 +1,6 @@
 ---
 name: commit-and-push
-description: Analisa todas as mudanças pendentes do repositório (git status e diff), gera uma mensagem de commit no padrão Conventional Commits com o Claude Code como co-autor, faz git add, commit e push. Use quando o usuário pedir para commitar e enviar as mudanças ("commit-and-push", "commita e faz push", "sobe as mudanças") e ao final da execução de cada spec pela implement-me.
+description: Analisa todas as mudanças pendentes do repositório (git status e diff), gera uma mensagem de commit no padrão Conventional Commits com o Claude como co-autor, faz git add, commit e push. Use quando o usuário pedir para commitar e enviar as mudanças ("commit-and-push", "commita e faz push", "sobe as mudanças") e ao final da execução de cada spec pela implement-me.
 ---
 
 # Commit and Push
@@ -47,7 +47,7 @@ Siga a seção **Mensagens de commit** de [`.docs/DEVELOPMENT.md`](../../../.doc
 
 <corpo opcional>
 
-Co-Authored-By: Claude Code <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
 - **Tipo:** o que melhor descreve a mudança como um todo: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` ou `revert`. Uma feature com testes e docs continua sendo `feat`.
@@ -55,7 +55,7 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - **Descrição:** em inglês, no imperativo, começando com minúscula e sem ponto final. O cabeçalho inteiro tem no máximo 100 caracteres.
 - **Corpo:** explique o quê e por quê quando o cabeçalho não bastar, em linhas de até 100 caracteres. Liste as partes principais se a mudança for grande.
 - **Mudança incompatível:** marque com `!` após o tipo ou escopo e descreva no rodapé `BREAKING CHANGE: ...`.
-- **Co-autor:** a última linha é sempre `Co-Authored-By: Claude Code <noreply@anthropic.com>`, separada do resto por uma linha em branco.
+- **Co-autor:** a última linha é sempre `Co-Authored-By: Claude <noreply@anthropic.com>`, separada do resto por uma linha em branco.
 
 Se as mudanças forem de assuntos sem relação entre si, pergunte ao usuário se prefere separá-las em mais de um commit antes de seguir.
 

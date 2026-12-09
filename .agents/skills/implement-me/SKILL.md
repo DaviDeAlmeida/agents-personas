@@ -78,7 +78,7 @@ Execute todas as verificações de `.docs/QA.md`. Corrija a causa de cada falha,
 
 ## 7. Commit e push
 
-Com todas as verificações passando, use a skill `commit-and-push`, passando o nome da spec como contexto. Ela cria o branch `<tipo>/<nome-da-spec>` se você estiver no branch padrão, gera a mensagem em Conventional Commits com o Claude Code como co-autor, commita e faz push. Não rode esta etapa se alguma verificação de QA estiver falhando.
+Com todas as verificações passando, use a skill `commit-and-push`, passando o nome da spec como contexto. Ela cria o branch `<tipo>/<nome-da-spec>` se você estiver no branch padrão, gera a mensagem em Conventional Commits com o Claude como co-autor, commita e faz push. Não rode esta etapa se alguma verificação de QA estiver falhando.
 
 ## 8. Relatório final
 
