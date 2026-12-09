@@ -55,7 +55,7 @@ A API funciona sem a infra no ar: os dados de telemetria são descartados. Para 
 | `npm run infra:down`  | Derruba a infra local.                                 |
 | `npm run db:migrate`  | Aplica as migrations do Drizzle.                       |
 
-Antes do primeiro `test:e2e`, instale o navegador com `npx playwright install chromium`. Um hook de pre-commit (Lefthook e lint-staged) formata e faz lint dos arquivos staged.
+Antes do primeiro `test:e2e`, instale o navegador com `npx playwright install chromium`. Os hooks de git (Lefthook) formatam e fazem lint dos arquivos staged no pre-commit e validam a mensagem de commit com o commitlint, no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/). Veja [Mensagens de commit](./.docs/DEVELOPMENT.md#mensagens-de-commit).
 
 ## Documentação
 
