@@ -1,159 +1,62 @@
-# Turborepo starter
+# agents-personas
 
-This Turborepo starter is maintained by the Turborepo core team.
+Plataforma para criar e gerenciar **experts**: agentes de IA customizados, cada um especialista em uma área ou cargo de uma empresa. Detalhes do produto em [`.docs/BUSINESS.md`](./.docs/BUSINESS.md).
 
-## Using this example
+## Estrutura
 
-Run the following command:
+Monorepo [Turborepo](https://turborepo.com/) com npm workspaces.
 
-```sh
-npx create-turbo@latest
+| Caminho                      | Conteúdo                                                                     |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| `apps/api`                   | API em NestJS (ESM), com Drizzle, pino e OpenTelemetry. Porta 3000.          |
+| `apps/app`                   | Front-end em React, Vite, Tailwind e TanStack Query. Porta 5173.             |
+| `packages/ui`                | Tokens de design (paleta pastel, fonte Geist), helper `cn` e base do shadcn. |
+| `packages/eslint-config`     | Presets de ESLint (base, Nest e React).                                      |
+| `packages/typescript-config` | `tsconfig` compartilhados.                                                   |
+
+## Pré-requisitos
+
+- Node 24 ou superior e npm 11.
+- Docker, para a infra local (banco e observabilidade).
+
+## Primeiros passos
+
+```bash
+npm install
+cp apps/api/.env.example apps/api/.env
+cp apps/app/.env.example apps/app/.env
+npm run infra:up      # Grafana LGTM (Docker) e Supabase local
+npm run db:migrate
+npm run dev           # API e APP em modo dev
 ```
 
-## What's inside?
+| Serviço         | Endereço               |
+| --------------- | ---------------------- |
+| APP             | http://localhost:5173  |
+| API             | http://localhost:3000  |
+| Grafana (LGTM)  | http://localhost:3001  |
+| Supabase Studio | http://localhost:54323 |
 
-This Turborepo includes the following packages/apps:
+A API funciona sem a infra no ar: os dados de telemetria são descartados. Para derrubar a infra, use `npm run infra:down`.
 
-### Apps and Packages
+## Scripts
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+| Comando               | O que faz                                              |
+| --------------------- | ------------------------------------------------------ |
+| `npm run dev`         | Sobe API e APP em modo dev.                            |
+| `npm run build`       | Gera o build de todos os workspaces.                   |
+| `npm run lint`        | Roda o ESLint.                                         |
+| `npm run format`      | Formata tudo com Prettier.                             |
+| `npm run code:fix`    | Formata e aplica as correções automáticas do ESLint.   |
+| `npm run check-types` | Checa a tipagem.                                       |
+| `npm run test`        | Testes unitários e de integração (Vitest e Supertest). |
+| `npm run test:e2e`    | Testes end-to-end (Playwright).                        |
+| `npm run infra:up`    | Sobe o Grafana LGTM e o Supabase local.                |
+| `npm run infra:down`  | Derruba a infra local.                                 |
+| `npm run db:migrate`  | Aplica as migrations do Drizzle.                       |
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+Antes do primeiro `test:e2e`, instale o navegador com `npx playwright install chromium`. Um hook de pre-commit (Lefthook e lint-staged) formata e faz lint dos arquivos staged.
 
-### Utilities
+## Documentação
 
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo build
-npm exec turbo build
-npm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-npm exec turbo build --filter=docs
-npm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-npm exec turbo dev
-npm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-npm exec turbo dev --filter=web
-npm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-npm exec turbo login
-npm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-npm exec turbo link
-npm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+A documentação para pessoas e agentes de código fica em [`.docs/`](./.docs/). Comece por [`.docs/AGENTS.md`](./.docs/AGENTS.md). As specs ficam em [`.specs/`](./.specs/), os planos em [`.plans/`](./.plans/) e as ADRs em [`.adrs/`](./.adrs/).
