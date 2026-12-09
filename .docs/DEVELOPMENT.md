@@ -55,3 +55,16 @@ Toda mudança termina com testes que cobrem os comportamentos alterados:
 ## Responsividade
 
 - Todos os componentes e telas devem funcionar em desktop, tablet e mobile.
+
+## Mensagens de commit
+
+Use o padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/): `<tipo>(<escopo opcional>): <descrição>`. O hook `commit-msg` roda o commitlint (`@commitlint/config-conventional`) e recusa o commit se a mensagem não seguir o padrão.
+
+- **Tipos aceitos:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` e `revert`.
+- **Escopo:** opcional. Use o app, pacote ou módulo afetado, em minúsculas, como `api`, `app`, `ui` ou `experts`.
+- **Descrição:** não pode começar com maiúscula nem terminar com ponto. O cabeçalho inteiro tem no máximo 100 caracteres. Escreva no imperativo.
+- **Mudança incompatível:** marque com `!` depois do tipo ou do escopo (`feat(api)!: ...`) ou com um rodapé `BREAKING CHANGE: ...`.
+
+Exemplos: `feat(api): add experts endpoint`, `fix(app): keep header visible on mobile`, `docs: update QA steps`.
+
+Para validar uma mensagem sem commitar, rode `echo "feat: minha mensagem" | npx commitlint`.

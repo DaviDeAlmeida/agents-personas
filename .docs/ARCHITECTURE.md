@@ -21,8 +21,9 @@ Antes de alterar `turbo.json` ou comandos do Turborepo, leia a documentação da
 - **TypeScript 7**: tipagem e build em todo o monorepo.
 - **ESLint + typescript-eslint**: lint do código, com regras que usam informação de tipos.
 - **Prettier**: formatação do código.
-- **Lefthook**: executa scripts nos hooks do git (`pre-commit` roda o lint-staged).
+- **Lefthook**: executa scripts nos hooks do git (`pre-commit` roda o lint-staged e `commit-msg` roda o commitlint).
 - **lint-staged**: formata e verifica os arquivos adicionados com `git add`.
+- **commitlint**: valida a mensagem de commit no padrão Conventional Commits (`@commitlint/config-conventional`, configurado em `.commitlintrc.json`).
 
 O TypeScript 7 não expõe a API JavaScript do compilador. Por isso:
 
