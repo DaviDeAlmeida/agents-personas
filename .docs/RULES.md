@@ -2,12 +2,16 @@
 
 Fluxo de trabalho obrigatório para qualquer tarefa de desenvolvimento.
 
-As specs ficam em `./specs/<nome-da-spec>.md`. Para executar uma spec seguindo todo este fluxo, use a skill `implement-me` com o nome da spec.
+As specs ficam em `./.specs/<nome-da-spec>.md` e seguem o template `./.specs/_template.md`. Ciclo de uma spec:
+
+1. `create-spec`: cria a spec a partir de um prompt.
+2. `refine-spec`: refina uma spec existente até a seção **Questões em aberto** ficar vazia.
+3. `implement-me`: executa a spec seguindo todo o fluxo abaixo.
 
 ## 1. Antes de desenvolver: plano
 
 1. Use a skill `feature-concept` para fazer todas as perguntas necessárias até entender de forma completa e precisa o que deve ser implementado.
-2. Escreva o plano e salve em `./plans/<nome-da-spec>-plan.md`.
+2. Escreva o plano e salve em `./.plans/<nome-da-spec>-plan.md`.
 3. Só comece a implementação depois que o plano estiver salvo.
 
 ## 2. Durante o desenvolvimento

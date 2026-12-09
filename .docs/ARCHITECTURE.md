@@ -4,46 +4,56 @@
 
 Monorepo com **Turborepo** e **npm workspaces** (Node `>=24`, npm `11`).
 
-| Pasta | Conteúdo |
-| --- | --- |
-| `apps/web` | Aplicação web (Next.js) |
-| `apps/docs` | Aplicação Next.js de documentação |
-| `packages/ui` | Componentes compartilhados (`@repo/ui`) |
-| `packages/eslint-config` | Configuração compartilhada do ESLint |
-| `packages/typescript-config` | Configuração compartilhada do TypeScript |
+| Pasta                        | Conteúdo                                                       |
+| ---------------------------- | -------------------------------------------------------------- |
+| `apps/api`                   | API (NestJS)                                                   |
+| `apps/app`                   | Aplicação web (React + Vite)                                   |
+| `packages/ui`                | Componentes compartilhados e tema do shadcn/ui (`@repo/ui`)    |
+| `packages/eslint-config`     | Configuração compartilhada do ESLint (`base`, `nest`, `react`) |
+| `packages/typescript-config` | Configuração compartilhada do TypeScript                       |
+| `supabase/`                  | Configuração do Supabase local (`config.jsonc`)                |
+| `docker-compose.yml`         | Infra local de observabilidade (stack LGTM)                    |
 
 Antes de alterar `turbo.json` ou comandos do Turborepo, leia a documentação da versão instalada em `node_modules/turbo/docs/`.
 
 ## Ferramentas de qualidade de código
 
-- **TypeScript 7**: tipagem em todo o monorepo.
-- **ESLint**: lint do código.
+- **TypeScript 7**: tipagem e build em todo o monorepo.
+- **ESLint + typescript-eslint**: lint do código, com regras que usam informação de tipos.
 - **Prettier**: formatação do código.
-- **Lefthook**: executa scripts nos hooks do git.
+- **Lefthook**: executa scripts nos hooks do git (`pre-commit` roda o lint-staged).
 - **lint-staged**: formata e verifica os arquivos adicionados com `git add`.
 
-## Front-end
+O TypeScript 7 não expõe a API JavaScript do compilador. Por isso:
 
-- **Next.js 16 + React 19**: criação de UIs.
+- O typescript-eslint usa o **TypeScript 6** instalado só em `packages/eslint-config`. O `overrides` do `package.json` da raiz mantém o `ts-api-utils` nesse mesmo TypeScript 6.
+- A API não usa o `@nestjs/cli`: o build é feito com o `tsc` 7, que emite os metadados de decorators de que o NestJS precisa.
+
+## Front-end (`apps/app`)
+
+- **React 19 + Vite**: criação de UIs (SPA, porta 5173).
 - **TypeScript**: tipagem.
-- **Tailwind CSS**: estilização.
-- **shadcn/ui**: base do design system (ver [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)).
+- **Tailwind CSS 4**: estilização, via `@tailwindcss/vite`.
+- **shadcn/ui**: base do design system (ver [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)). Tema e utilitários ficam em `@repo/ui` (`@repo/ui/globals.css`, `@repo/ui/lib/utils`).
 - **date-fns**: manipulação de datas.
 - **TanStack Query**: queries e mutations (estado de servidor).
 - **TanStack Table**: tabelas.
 - **TanStack Charts**: gráficos.
-- **Vitest**: testes unitários e de integração.
-- **Playwright**: testes end-to-end.
+- **Vitest + Testing Library**: testes unitários e de integração.
+- **Playwright**: testes end-to-end (Chromium).
 
-## Back-end
+Bibliotecas de feature (date-fns, TanStack Table e TanStack Charts) são instaladas pela primeira spec que as usar.
 
-- **NestJS**: criação da API (aplicação separada do front-end).
-- **TypeScript**: tipagem.
-- **Drizzle**: ORM e migrations.
-- **bcrypt**: hash de senha.
+## Back-end (`apps/api`)
+
+- **NestJS**: criação da API (aplicação separada do front-end, ESM, porta 3000).
+- **TypeScript**: tipagem e build (`tsc`).
+- **Drizzle**: ORM e migrations (`apps/api/drizzle/`, aplicadas com `npm run db:migrate`).
+- **bcrypt**: hash de senha (instalado pela primeira spec que o usar).
 - **Supabase**: autenticação, banco de dados e storage.
-- **Vitest**: testes unitários e de integração.
+- **Vitest**: testes unitários e de integração. Usa o SWC (`unplugin-swc`) para gerar os metadados de decorators nos testes.
 - **Supertest**: testes das rotas HTTP da API.
+- **OpenTelemetry + pino**: traces, métricas e logs estruturados enviados por OTLP (ver [DEVELOPMENT.md](./DEVELOPMENT.md)).
 
 ## Infra
 
@@ -51,8 +61,21 @@ Antes de alterar `turbo.json` ou comandos do Turborepo, leia a documentação da
 - **Supabase Postgres**: banco de dados.
 - **Supabase Auth**: autenticação.
 - **Supabase Storage**: arquivos.
-- **Grafana (stack LGTM)**: observabilidade: logs, métricas e traces (ver [DEVELOPMENT.md](./DEVELOPMENT.md)).
+- **Grafana (stack LGTM)**: observabilidade: logs (Loki), métricas (Mimir), traces (Tempo) (ver [DEVELOPMENT.md](./DEVELOPMENT.md)).
+
+### Infra local
+
+| Serviço              | Origem                                     | Endereço                                                  |
+| -------------------- | ------------------------------------------ | --------------------------------------------------------- |
+| Grafana (LGTM)       | `docker-compose.yml` (`grafana/otel-lgtm`) | http://localhost:3001                                     |
+| OTLP (gRPC / HTTP)   | `docker-compose.yml`                       | `localhost:4317` / `localhost:4318`                       |
+| Postgres do Supabase | Supabase CLI (devDependency `supabase`)    | `postgresql://postgres:postgres@127.0.0.1:54322/postgres` |
+| Supabase Studio      | Supabase CLI                               | http://localhost:54323                                    |
+
+- `npm run infra:up`: `docker compose up -d` e depois `supabase start`.
+- `npm run infra:down`: `supabase stop` e depois `docker compose down`.
 
 ## Banco de dados
 
 - **PostgreSQL** (gerenciado pelo Supabase), acessado pelo back-end via Drizzle.
+- O schema do Drizzle fica em `apps/api/src/modules/shared/infrastructure/database/schema.ts`. Gere uma migration com `npm run db:generate -w api` e aplique com `npm run db:migrate`.

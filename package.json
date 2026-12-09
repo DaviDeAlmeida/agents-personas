@@ -5,12 +5,22 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "format": "prettier --write .",
+    "code:fix": "prettier --write . && turbo run lint:fix",
+    "check-types": "turbo run check-types",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "infra:up": "docker compose up -d && supabase start",
+    "infra:down": "supabase stop && docker compose down",
+    "db:migrate": "npm run db:migrate --workspace=api",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
+    "lefthook": "2.3.2",
+    "lint-staged": "17.7.0",
     "prettier": "3.9.6",
-    "turbo": "^2.11.13",
+    "supabase": "3.5.0",
+    "turbo": "2.11.14",
     "typescript": "7.0.2"
   },
   "engines": {
@@ -25,5 +35,10 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "overrides": {
+    "ts-api-utils": {
+      "typescript": "6.0.3"
+    }
+  }
 }

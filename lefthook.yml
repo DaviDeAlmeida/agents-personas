@@ -1,0 +1,5 @@
+# Hooks de git. Instalados pelo script `prepare` (`lefthook install`) ao rodar `npm install`.
+pre-commit:
+  jobs:
+    - name: lint-staged
+      run: npx lint-staged

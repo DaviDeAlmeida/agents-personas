@@ -11,27 +11,29 @@ Para saber qual skill usar em cada contexto, veja a tabela de [AGENTS.md](./AGEN
 
 ## Skills do projeto
 
-| Skill | Para que serve |
-| --- | --- |
-| `feature-concept` | Entrevista profunda, uma pergunta por vez, até eliminar a ambiguidade de uma feature ou spec. Termina com um resumo do conceito confirmado pelo usuário. |
-| `implement-me` | Executa uma spec de `./specs/<nome>.md` de ponta a ponta: lê o contexto, usa a `feature-concept`, salva o plano em `./plans/`, implementa com TDD, roda o QA e entrega o relatório final. |
+| Skill             | Para que serve                                                                                                                                                                                                  |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `feature-concept` | Entrevista profunda, uma pergunta por vez, até eliminar a ambiguidade de uma feature ou spec. Termina com um resumo do conceito confirmado pelo usuário.                                                        |
+| `create-spec`     | Cria uma spec nova em `./.specs/<nome>.md` a partir de um prompt, usando o template `./.specs/_template.md` e a entrevista da `feature-concept`. Não planeja nem implementa.                                    |
+| `refine-spec`     | Refina uma spec de `./.specs/<nome>.md`: encontra lacunas, ambiguidades e contradições, esclarece com o usuário e reescreve a spec no formato padrão, pronta para a `implement-me`. Não planeja nem implementa. |
+| `implement-me`    | Executa uma spec de `./.specs/<nome>.md` de ponta a ponta: lê o contexto, usa a `feature-concept`, salva o plano em `./.plans/`, implementa com TDD, roda o QA e entrega o relatório final.                     |
 
 Para alterar uma delas, edite o `SKILL.md` correspondente.
 
 ## Skills externas
 
-| Skill | Para que serve | Fonte |
-| --- | --- | --- |
-| `find-skills` | Descobrir e instalar novas skills | `vercel-labs/skills` |
-| `frontend-design` | Direção visual e design de interfaces | `anthropics/skills` |
-| `skill-creator` | Criar, editar e avaliar skills | `anthropics/skills` |
-| `next-best-practices` | Boas práticas de Next.js (convenções, RSC, dados, rotas) | `vercel-labs/openreview` |
-| `vercel-react-best-practices` | Performance e padrões de React e Next.js | `vercel-labs/agent-skills` |
-| `web-design-guidelines` | Revisão de UI: acessibilidade, UX e boas práticas | `vercel-labs/agent-skills` |
-| `playwright` | Automação de navegador e testes E2E com Playwright | `openai/skills` |
-| `shadcn` | Componentes e projetos shadcn/ui | `shadcn-ui/ui` |
-| `supabase-postgres-best-practices` | Boas práticas de Postgres: schema, índices, queries, RLS | `supabase/agent-skills` |
-| `tdd` | Desenvolvimento orientado a testes | `mattpocock/skills` |
+| Skill                              | Para que serve                                           | Fonte                      |
+| ---------------------------------- | -------------------------------------------------------- | -------------------------- |
+| `find-skills`                      | Descobrir e instalar novas skills                        | `vercel-labs/skills`       |
+| `frontend-design`                  | Direção visual e design de interfaces                    | `anthropics/skills`        |
+| `skill-creator`                    | Criar, editar e avaliar skills                           | `anthropics/skills`        |
+| `next-best-practices`              | Boas práticas de Next.js (convenções, RSC, dados, rotas) | `vercel-labs/openreview`   |
+| `vercel-react-best-practices`      | Performance e padrões de React e Next.js                 | `vercel-labs/agent-skills` |
+| `web-design-guidelines`            | Revisão de UI: acessibilidade, UX e boas práticas        | `vercel-labs/agent-skills` |
+| `playwright`                       | Automação de navegador e testes E2E com Playwright       | `openai/skills`            |
+| `shadcn`                           | Componentes e projetos shadcn/ui                         | `shadcn-ui/ui`             |
+| `supabase-postgres-best-practices` | Boas práticas de Postgres: schema, índices, queries, RLS | `supabase/agent-skills`    |
+| `tdd`                              | Desenvolvimento orientado a testes                       | `mattpocock/skills`        |
 
 ## Instalação
 
@@ -44,6 +46,32 @@ npx skills experimental_install
 ```
 
 Use `--force` para reinstalar tudo e `--dry-run` para apenas visualizar.
+
+### Ligar as skills ao Claude Code
+
+O Claude Code procura skills de projeto em `.claude/skills/`, não em `.agents/skills/`. Para que elas apareçam como comando (ex.: `/refine-spec 000-foundation`), crie em `.claude/skills/` um link para cada skill. A pasta `.claude/skills/` está no `.gitignore`: os links são locais e cada pessoa os cria no próprio clone.
+
+No Windows (PowerShell, na raiz do repositório; junctions não exigem permissão de administrador):
+
+```powershell
+New-Item -ItemType Directory -Force .claude\skills | Out-Null
+Get-ChildItem .agents\skills -Directory | ForEach-Object {
+  $link = ".claude\skills\$($_.Name)"
+  if (-not (Test-Path $link)) { New-Item -ItemType Junction -Path $link -Target $_.FullName | Out-Null }
+}
+```
+
+No macOS ou Linux (na raiz do repositório):
+
+```bash
+mkdir -p .claude/skills
+for d in .agents/skills/*/; do
+  n=$(basename "$d")
+  [ -e ".claude/skills/$n" ] || ln -s "../../.agents/skills/$n" ".claude/skills/$n"
+done
+```
+
+Rode de novo sempre que uma skill for adicionada a `.agents/skills/` e reinicie a sessão do Claude Code para ela ser carregada.
 
 ### Instalar cada skill individualmente
 
@@ -67,5 +95,6 @@ npx skills add mattpocock/skills --skill tdd
 3. Adicione uma linha na tabela **Skills externas** deste arquivo.
 4. Se ela atende a um contexto de tarefa, adicione-a na tabela de skills de [AGENTS.md](./AGENTS.md).
 5. Faça commit de `.agents/skills/<nome>/` e do `skills-lock.json`.
+6. Recrie os links do Claude Code (veja **Ligar as skills ao Claude Code**).
 
 Para remover: `npx skills remove <nome>`, e retire a skill das tabelas.

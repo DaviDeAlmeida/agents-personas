@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+/* Scan the shared components so their classes reach every app that imports this file. */
+@source "../";
+
+/*
+ * Palette from .docs/DESIGN.md. Light theme only: no dark variant.
+ * Components use the semantic tokens below, never these raw values.
+ */
+:root {
+  color-scheme: light;
+
+  --powder-petal: #eddcd2;
+  --linen: #fff1e6;
+  --soft-blush: #fde2e4;
+  --petal-frost: #fad2e1;
+  --light-cyan: #c5dedd;
+  --mint-cream: #dbe7e4;
+  --parchment: #f0efeb;
+  --alice-blue: #d6e2e9;
+  --pale-sky: #bcd4e6;
+  --powder-blue: #99c1de;
+
+  /* Dark ink for text on pastel surfaces (WCAG AA, at least 4.5:1 on every palette color). */
+  --ink: #1f2a37;
+  --ink-muted: #45505c;
+  --danger: #a3242f;
+
+  /* shadcn/ui semantic tokens */
+  --radius: 0.625rem;
+  --background: var(--linen);
+  --foreground: var(--ink);
+  --card: var(--parchment);
+  --card-foreground: var(--ink);
+  --popover: var(--parchment);
+  --popover-foreground: var(--ink);
+  --primary: var(--powder-blue);
+  --primary-foreground: var(--ink);
+  --secondary: var(--alice-blue);
+  --secondary-foreground: var(--ink);
+  --muted: var(--mint-cream);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--soft-blush);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--powder-petal);
+  --input: var(--powder-petal);
+  --ring: var(--powder-blue);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-powder-petal: var(--powder-petal);
+  --color-linen: var(--linen);
+  --color-soft-blush: var(--soft-blush);
+  --color-petal-frost: var(--petal-frost);
+  --color-light-cyan: var(--light-cyan);
+  --color-mint-cream: var(--mint-cream);
+  --color-parchment: var(--parchment);
+  --color-alice-blue: var(--alice-blue);
+  --color-pale-sky: var(--pale-sky);
+  --color-powder-blue: var(--powder-blue);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}

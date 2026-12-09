@@ -8,11 +8,11 @@ Plataforma para criar e gerenciar **experts**: agentes de IA customizados, cada 
 
 Cada expert analisa e trabalha com a perspectiva de um cargo. Exemplos:
 
-| Expert | Perspectiva |
-| --- | --- |
+| Expert     | Perspectiva                                             |
+| ---------- | ------------------------------------------------------- |
 | CEO Expert | Negócio: estratégia, resultados, prioridades da empresa |
-| CMO Expert | Marketing: marca, aquisição, posicionamento, campanhas |
-| CTO Expert | Tecnologia: arquitetura, engenharia, produto técnico |
+| CMO Expert | Marketing: marca, aquisição, posicionamento, campanhas  |
+| CTO Expert | Tecnologia: arquitetura, engenharia, produto técnico    |
 
 A lista não é fechada: a plataforma deve permitir cadastrar novos experts.
 

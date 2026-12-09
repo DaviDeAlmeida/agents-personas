@@ -27,12 +27,12 @@ src/modules/
 
 ## Camadas
 
-| Camada | Responsabilidade |
-| --- | --- |
-| `domain` | Entidades, regras de negócio e interfaces (contratos) de repositórios e serviços. Não depende de nenhuma outra camada nem de frameworks. |
-| `application` | Casos de uso que orquestram o domínio. |
-| `infrastructure` | Implementações concretas: repositórios (Drizzle), serviços externos, eventos, mensageria, filas. |
-| `interface` | Entrada e saída HTTP: endpoints, requests, handlers. |
+| Camada           | Responsabilidade                                                                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `domain`         | Entidades, regras de negócio e interfaces (contratos) de repositórios e serviços. Não depende de nenhuma outra camada nem de frameworks. |
+| `application`    | Casos de uso que orquestram o domínio.                                                                                                   |
+| `infrastructure` | Implementações concretas: repositórios (Drizzle), serviços externos, eventos, mensageria, filas.                                         |
+| `interface`      | Entrada e saída HTTP: endpoints, requests, handlers.                                                                                     |
 
 As dependências apontam para dentro: `interface` → `application` → `domain`. `infrastructure` implementa os contratos do `domain`.
 

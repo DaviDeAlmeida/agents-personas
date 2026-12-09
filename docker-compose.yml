@@ -1,0 +1,17 @@
+# Infra local de desenvolvimento. O Supabase sobe pelo Supabase CLI (`supabase start`), fora deste arquivo.
+name: agents-personas
+
+services:
+  lgtm:
+    # Grafana + Loki (logs) + Tempo (traces) + Mimir/Prometheus (métricas) + coletor OpenTelemetry.
+    image: grafana/otel-lgtm:0.42.0
+    ports:
+      - "3001:3000" # Grafana (a 3000 do host é da API)
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP
+    volumes:
+      - lgtm-data:/data
+    restart: unless-stopped
+
+volumes:
+  lgtm-data:
