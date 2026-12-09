@@ -23,7 +23,11 @@ As specs ficam em `./.specs/<nome-da-spec>.md` e seguem o template `./.specs/_te
 
 - Execute todas as verificações de [QA.md](./QA.md).
 
-## 4. Ao final de cada interação: relatório
+## 4. Ao concluir uma spec: commit e push
+
+- Com o QA passando, use a skill `commit-and-push` para commitar e enviar as mudanças. A mensagem segue Conventional Commits (veja [DEVELOPMENT.md](./DEVELOPMENT.md#mensagens-de-commit)) e leva o Claude Code como co-autor.
+
+## 5. Ao final de cada interação: relatório
 
 Apresente, nesta ordem:
 

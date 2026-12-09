@@ -76,7 +76,11 @@ Ordene as tarefas em fatias verticais: cada tarefa entrega um comportamento comp
 
 Execute todas as verificações de `.docs/QA.md`. Corrija a causa de cada falha, sem desativar regras ou testes. Confira cada critério de aceite do plano e marque-o.
 
-## 7. Relatório final
+## 7. Commit e push
+
+Com todas as verificações passando, use a skill `commit-and-push`, passando o nome da spec como contexto. Ela cria o branch `<tipo>/<nome-da-spec>` se você estiver no branch padrão, gera a mensagem em Conventional Commits com o Claude Code como co-autor, commita e faz push. Não rode esta etapa se alguma verificação de QA estiver falhando.
+
+## 8. Relatório final
 
 Apresente, conforme `.docs/RULES.md`:
 
@@ -86,4 +90,4 @@ Apresente, conforme `.docs/RULES.md`:
 4. Bibliotecas instaladas (nome e versão).
 5. Passos manuais de QA para validar a tarefa.
 
-Inclua também o resultado de cada comando de QA e qualquer critério de aceite que não foi atendido, com o motivo.
+Inclua também o resultado de cada comando de QA, qualquer critério de aceite que não foi atendido, com o motivo, e o branch e o hash do commit enviado.
