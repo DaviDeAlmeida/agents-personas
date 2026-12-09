@@ -1,0 +1,7 @@
+{
+  "extends": "@repo/typescript-config/vite-react.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src", "e2e", "*.config.ts", "vitest.setup.ts", "eslint.config.js"]
+}

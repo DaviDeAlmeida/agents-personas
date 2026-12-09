@@ -22,6 +22,11 @@
 --powder-blue: #99c1de;
 ```
 
+## Tipografia
+
+- Fonte padrão: **Geist** (variável), auto-hospedada pelo pacote `@fontsource-variable/geist` em `@repo/ui`. Sem fontes por CDN.
+- Exposta pelo token `--font-sans` do Tailwind; use as classes `font-sans`, nunca `font-family` direto nos componentes.
+
 ## Regras de uso
 
 - Defina as cores como variáveis CSS e use-as pelos tokens do Tailwind e do shadcn/ui. Não escreva valores hexadecimais diretamente nos componentes.

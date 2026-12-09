@@ -36,3 +36,15 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Claude Code: links locais para .agents/skills (ver .docs/SKILLS.md)
+.claude/skills/
+
+# Playwright
+playwright-report
+test-results
+blob-report
+
+# Supabase CLI local state
+supabase/.temp
+supabase/.branches

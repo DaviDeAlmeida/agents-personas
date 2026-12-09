@@ -1,18 +1,18 @@
 ---
 name: implement-me
-description: Executa uma spec do projeto de ponta a ponta. Lê o contexto do projeto, refina a spec com a skill feature-concept, gera e salva o plano em ./plans e implementa com TDD até todas as verificações de QA passarem. Use quando o usuário pedir para implementar, executar ou desenvolver uma spec pelo nome (ex.: "implement-me create-expert", "implemente a spec de conectores").
+description: Executa uma spec do projeto de ponta a ponta. Lê o contexto do projeto, refina a spec com a skill feature-concept, gera e salva o plano em ./.plans e implementa com TDD até todas as verificações de QA passarem. Use quando o usuário pedir para implementar, executar ou desenvolver uma spec pelo nome (ex.: "implement-me create-expert", "implemente a spec de conectores").
 ---
 
 # Implement Me
 
 Recebe o **nome de uma spec** e a transforma em código pronto, seguindo o fluxo obrigatório de `.docs/RULES.md`.
 
-Entrada: `<nome-da-spec>`. A spec fica em `./specs/<nome-da-spec>.md`.
+Entrada: `<nome-da-spec>`. A spec fica em `./.specs/<nome-da-spec>.md`.
 
 ## 1. Localizar a spec
 
-- Abra `./specs/<nome-da-spec>.md`.
-- Se o arquivo não existir, procure por nome parecido em `./specs/`. Se houver candidatos, pergunte qual usar; se não houver nenhum, pare e peça ao usuário a spec. Não implemente sem spec.
+- Abra `./.specs/<nome-da-spec>.md`.
+- Se o arquivo não existir, procure por nome parecido em `./.specs/`. Se houver candidatos, pergunte qual usar; se não houver nenhum, pare e peça ao usuário a spec. Não implemente sem spec.
 
 ## 2. Adquirir contexto
 
@@ -30,12 +30,12 @@ Use a skill `feature-concept` sobre a spec. Não pule esta etapa, mesmo que a sp
 
 ## 4. Gerar e salvar o plano
 
-Salve o plano em `./plans/<nome-da-spec>-plan.md` com esta estrutura:
+Salve o plano em `./.plans/<nome-da-spec>-plan.md` com esta estrutura:
 
 ```markdown
 # Plano: <nome-da-spec>
 
-Spec: ./specs/<nome-da-spec>.md
+Spec: ./.specs/<nome-da-spec>.md
 
 ## Resumo do conceito
 <resumo confirmado na feature-concept>
