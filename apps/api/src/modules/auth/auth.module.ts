@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { EmailModule } from "../shared/infrastructure/email/email.module.js";
 import { AuthenticateSession } from "./application/authenticate-session.use-case.js";
+import { ConfirmAccount } from "./application/confirm-account.use-case.js";
 import { CreateSession } from "./application/create-session.use-case.js";
 import { IssueAccountConfirmation } from "./application/issue-account-confirmation.use-case.js";
 import { SignUp } from "./application/sign-up.use-case.js";
@@ -14,13 +15,14 @@ import { DrizzleSessionRepository } from "./infrastructure/drizzle-session.repos
 import { DrizzleUserTokenRepository } from "./infrastructure/drizzle-user-token.repository.js";
 import { DrizzleUserRepository } from "./infrastructure/drizzle-user.repository.js";
 import { BearerAuthGuard } from "./interface/http/bearer-auth.guard.js";
+import { ConfirmAccountController } from "./interface/http/confirm-account.controller.js";
 import { MeController } from "./interface/http/me.controller.js";
 import { SignUpController } from "./interface/http/sign-up.controller.js";
 
 /** Registers the auth controllers (one per use case) and providers. */
 @Module({
   imports: [EmailModule],
-  controllers: [MeController, SignUpController],
+  controllers: [ConfirmAccountController, MeController, SignUpController],
   providers: [
     { provide: SESSION_REPOSITORY, useClass: DrizzleSessionRepository },
     { provide: USER_REPOSITORY, useClass: DrizzleUserRepository },
@@ -28,6 +30,7 @@ import { SignUpController } from "./interface/http/sign-up.controller.js";
     { provide: PASSWORD_HASHER, useClass: BcryptPasswordHasher },
     { provide: APP_GUARD, useClass: BearerAuthGuard },
     AuthenticateSession,
+    ConfirmAccount,
     CreateSession,
     IssueAccountConfirmation,
     SignUp,

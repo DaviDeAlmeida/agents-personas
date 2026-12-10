@@ -20,3 +20,28 @@ export function generateUserToken(): string {
 export function hashUserToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
+
+/** Why a single-use token was refused (RN01). Only logged; never sent to the client (RN03). */
+export type UserTokenRejection = "unknown" | "used" | "expired";
+
+/** The state of a stored single-use token that decides whether it still works. */
+export interface UserTokenState {
+  purpose: UserTokenPurpose;
+  usedAt: Date | null;
+  expiresAt: Date;
+}
+
+/**
+ * RN01: a token works only for its purpose, once, before it expires. Returns null when it works,
+ * otherwise the reason it was refused. A token of another purpose counts as unknown.
+ */
+export function userTokenRejection(
+  token: UserTokenState | null,
+  purpose: UserTokenPurpose,
+  now: Date,
+): UserTokenRejection | null {
+  if (token?.purpose !== purpose) return "unknown";
+  if (token.usedAt) return "used";
+  if (token.expiresAt.getTime() <= now.getTime()) return "expired";
+  return null;
+}

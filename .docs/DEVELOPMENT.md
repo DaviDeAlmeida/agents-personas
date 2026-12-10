@@ -185,6 +185,14 @@ Monte o schema de cada endpoint ou formulário com esses campos, ex.: `z.object(
 
 A rota de layout `src/routes/auth/route.tsx` usa o `AuthLayout` (`src/components/auth-layout.tsx`): o nome "Agents Personas" acima de um `Card` centralizado de até 400 px, dentro de `<main>`. Uma página nova em `/auth/<nome>` é só um arquivo em `src/routes/auth/` cujo componente renderiza o conteúdo do card (`CardHeader` com o `h1`, `CardContent` com o formulário). O título do documento vem de `useDocumentTitle("<título>")` (`src/hooks/use-document-title.ts`), que gera `"<título> · Agents Personas"`.
 
+## Sessão e links de uso único
+
+- **API, resposta que abre sessão:** endpoints que criam sessão (confirm-account, sign-in) chamam `CreateSession` e devolvem `SessionResponse` (`{ sessionToken, user: { id, firstName, lastName, email } }`), montado por `toSessionResponse` (`src/modules/auth/interface/http/session-response.ts`).
+- **API, link inválido:** todo token de uso único recusado (desconhecido, usado, expirado ou de outra finalidade) responde com `InvalidLinkException` (`auth/interface/http/invalid-link.exception.ts`): 400 `{ "statusCode": 400, "message": "Invalid or expired link" }`, sem o motivo. O motivo (`unknown`, `used`, `expired`) vem de `userTokenRejection` (`auth/domain/user-token.ts`) e só vai para o log.
+- **API, consumo do token:** o token é consumido por um `UPDATE` condicional (`used_at IS NULL AND expires_at > now`) na mesma transação do efeito (ex.: `UserTokenRepository.consumeEmailConfirmation`), para que duas requisições simultâneas nunca usem o mesmo link.
+- **APP, iniciar a sessão:** `useStartSession()` (`src/hooks/use-start-session.ts`) recebe o `SessionResponse`, grava o `sessionToken` (substituindo o anterior), põe o `user` no cache `["auth","me"]` e navega para `/app` com `replace: true`.
+- **APP, página que chama a API ao abrir:** dispare a mutation num `useEffect` protegido por um `useRef`, para uma única chamada por carregamento mesmo com o `StrictMode` (ex.: `src/components/confirm-account-page.tsx`).
+
 ## Acessibilidade (a11y)
 
 - Todos os componentes e telas devem ser acessíveis: HTML semântico, navegação por teclado, foco visível, labels e contraste adequado.
