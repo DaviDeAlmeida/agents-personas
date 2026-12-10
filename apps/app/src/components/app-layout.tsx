@@ -1,15 +1,18 @@
+import { Button } from "@repo/ui/components/button";
 import { Outlet } from "@tanstack/react-router";
 import { useLeaveOnUnauthorized } from "../hooks/use-leave-on-unauthorized";
+import { useSignOut } from "../hooks/use-sign-out";
 
 const MAIN_CONTENT_ID = "main-content";
 
 /**
- * Layout of the private area (/app/*): header with the product name and the main content. The
- * route only renders it with a valid session (`requireSession`), and it leaves for /auth/sign-in
- * when a request answers 401 (`useLeaveOnUnauthorized`).
+ * Layout of the private area (/app/*): header with the product name, the Sign out button and the
+ * main content. The route only renders it with a valid session (`requireSession`), and it leaves
+ * for /auth/sign-in when a request answers 401 (`useLeaveOnUnauthorized`).
  */
 export function AppLayout() {
   useLeaveOnUnauthorized();
+  const { signOut, isPending } = useSignOut();
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -20,10 +23,18 @@ export function AppLayout() {
         Skip to content
       </a>
       <header className="border-b border-border">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
-          <span translate="no" className="text-lg font-semibold tracking-tight">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
+          <span translate="no" className="truncate text-lg font-semibold tracking-tight">
             Agents Personas
           </span>
+          <Button
+            variant="secondary"
+            onClick={signOut}
+            disabled={isPending}
+            aria-busy={isPending || undefined}
+          >
+            {isPending ? "Signing out…" : "Sign out"}
+          </Button>
         </div>
       </header>
       <main

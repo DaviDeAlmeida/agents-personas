@@ -17,8 +17,9 @@ interface HttpRequest {
   headers: { authorization?: string };
 }
 
-/** Request after the guard accepted it: carries the account of the session. */
+/** Request after the guard accepted it: carries the id of the session and its account. */
 export interface AuthenticatedRequest extends HttpRequest {
+  sessionId: string;
   account: AccountProfile;
 }
 
@@ -58,7 +59,9 @@ export class BearerAuthGuard implements CanActivate {
     const result = await this.authenticateSession.execute(token);
     if (!result.authenticated) this.reject(request, result.reason);
 
-    (request as AuthenticatedRequest).account = result.account;
+    const authenticated = request as AuthenticatedRequest;
+    authenticated.sessionId = result.sessionId;
+    authenticated.account = result.account;
     return true;
   }
 

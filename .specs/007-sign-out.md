@@ -2,9 +2,9 @@
 
 | Campo         | Valor           |
 | ------------- | --------------- |
-| Status        | Pronta          |
+| Status        | Implementada    |
 | Criada em     | 2026-12-09      |
-| Atualizada em | 2026-12-09      |
+| Atualizada em | 2026-12-10      |
 | Módulos       | auth (API); APP |
 
 ## Contexto
@@ -103,14 +103,14 @@ Seguir `.docs/DESIGN.md` e `.docs/DESIGN_SYSTEM.md`.
 
 ## Critérios de aceite
 
-- [ ] CA01: Dado uma sessão válida, quando faço `POST /api/v1/auth/sign-out` com o token, então recebo 204, a sessão tem `revoked_at` e o mesmo token recebe 401 em `GET /api/v1/auth/me` (Vitest + Supertest + PGlite).
-- [ ] CA02: Dado nenhum token, ou um token já revogado, quando faço `POST /api/v1/auth/sign-out`, então recebo 401 (Vitest + Supertest + PGlite).
-- [ ] CA03: Dado duas contas com sessão, quando uma delas sai, então a sessão da outra continua válida (Vitest + Supertest + PGlite).
-- [ ] CA04: Dado a pessoa em `/app` com a API simulada respondendo 204, quando ativo "Sign out", então `sessionToken` sai do localStorage, o cache é limpo e vou para `/auth/sign-in` (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA05: Dado a API simulada respondendo 401 ou 500, ou a rede falhando, quando ativo "Sign out", então também saio localmente e vou para `/auth/sign-in` (Vitest + Testing Library).
-- [ ] CA06: Dado que saí, quando uso "voltar" do navegador para `/app`, então vou para `/auth/sign-in` sem ver o conteúdo privado (Playwright com `page.route`).
-- [ ] CA07: Dado um duplo clique em "Sign out", quando inspeciono as requisições, então houve uma única chamada ao endpoint (Vitest + Testing Library).
-- [ ] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/app`, então o botão "Sign out" está visível, é operável por teclado e não há rolagem horizontal; e os comandos de `.docs/QA.md` passam (Playwright).
+- [x] CA01: Dado uma sessão válida, quando faço `POST /api/v1/auth/sign-out` com o token, então recebo 204, a sessão tem `revoked_at` e o mesmo token recebe 401 em `GET /api/v1/auth/me` (Vitest + Supertest + PGlite).
+- [x] CA02: Dado nenhum token, ou um token já revogado, quando faço `POST /api/v1/auth/sign-out`, então recebo 401 (Vitest + Supertest + PGlite).
+- [x] CA03: Dado duas contas com sessão, quando uma delas sai, então a sessão da outra continua válida (Vitest + Supertest + PGlite).
+- [x] CA04: Dado a pessoa em `/app` com a API simulada respondendo 204, quando ativo "Sign out", então `sessionToken` sai do localStorage, o cache é limpo e vou para `/auth/sign-in` (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA05: Dado a API simulada respondendo 401 ou 500, ou a rede falhando, quando ativo "Sign out", então também saio localmente e vou para `/auth/sign-in` (Vitest + Testing Library).
+- [x] CA06: Dado que saí, quando uso "voltar" do navegador para `/app`, então vou para `/auth/sign-in` sem ver o conteúdo privado (Playwright com `page.route`).
+- [x] CA07: Dado um duplo clique em "Sign out", quando inspeciono as requisições, então houve uma única chamada ao endpoint (Vitest + Testing Library).
+- [x] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/app`, então o botão "Sign out" está visível, é operável por teclado e não há rolagem horizontal; e os comandos de `.docs/QA.md` passam (Playwright).
 
 ## Questões em aberto
 
