@@ -39,6 +39,7 @@ O TypeScript 7 não expõe a API JavaScript do compilador. Por isso:
 - **date-fns**: manipulação de datas.
 - **TanStack Router**: roteamento com rotas por arquivo em `apps/app/src/routes/`. O plugin do Vite (`@tanstack/router-plugin`) gera `src/routeTree.gen.ts`, que é versionado e fica fora do ESLint e do Prettier. Páginas públicas ficam em `/auth/*` e privadas em `/app/*`; `/` redireciona para `/app`.
 - **TanStack Query**: queries e mutations (estado de servidor).
+- **React Hook Form + Zod** (`@hookform/resolvers`): formulários e validação no cliente (ver [DEVELOPMENT.md](./DEVELOPMENT.md#formulários-e-validação)).
 - **TanStack Table**: tabelas.
 - **TanStack Charts**: gráficos.
 - **Vitest + Testing Library**: testes unitários e de integração.
@@ -51,7 +52,8 @@ Bibliotecas de feature (date-fns, TanStack Table e TanStack Charts) são instala
 - **NestJS**: criação da API (aplicação separada do front-end, ESM, porta 3000). Todos os endpoints ficam sob o prefixo `/api/v1` (ver [DEVELOPMENT.md](./DEVELOPMENT.md#versionamento-da-api)). O prefixo e o CORS são configurados em `configureApp` (`src/modules/shared/interface/http/configure-app.ts`), usado pelo `main.ts` e pelos testes. O CORS aceita só a origem de `APP_URL` (padrão `http://localhost:5173`).
 - **TypeScript**: tipagem e build (`tsc`).
 - **Drizzle**: ORM e migrations (`apps/api/drizzle/`, aplicadas com `npm run db:migrate`).
-- **bcrypt**: hash de senha (instalado pela primeira spec que o usar).
+- **bcrypt**: hash de senha, custo 12 (`BcryptPasswordHasher` no módulo `auth`).
+- **Zod**: validação do body das requisições com o `ZodValidationPipe`, que responde 400 no formato padrão (ver [DEVELOPMENT.md](./DEVELOPMENT.md#formulários-e-validação)).
 - **Supabase**: banco de dados e storage.
 - **Autenticação própria**: contas e sessões ficam na própria API (módulo `auth`, Drizzle e bcrypt), com token de sessão Bearer. Decisão e regras de segurança em [ADR 0001](../.adrs/0001-own-authentication.md).
 - **Vitest**: testes unitários e de integração. Usa o SWC (`unplugin-swc`) para gerar os metadados de decorators nos testes.

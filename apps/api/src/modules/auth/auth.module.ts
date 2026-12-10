@@ -1,21 +1,37 @@
 import { Module } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
+import { EmailModule } from "../shared/infrastructure/email/email.module.js";
 import { AuthenticateSession } from "./application/authenticate-session.use-case.js";
 import { CreateSession } from "./application/create-session.use-case.js";
+import { IssueAccountConfirmation } from "./application/issue-account-confirmation.use-case.js";
+import { SignUp } from "./application/sign-up.use-case.js";
+import { PASSWORD_HASHER } from "./domain/password-hasher.js";
 import { SESSION_REPOSITORY } from "./domain/session.repository.js";
+import { USER_TOKEN_REPOSITORY } from "./domain/user-token.repository.js";
+import { USER_REPOSITORY } from "./domain/user.repository.js";
+import { BcryptPasswordHasher } from "./infrastructure/bcrypt-password-hasher.js";
 import { DrizzleSessionRepository } from "./infrastructure/drizzle-session.repository.js";
+import { DrizzleUserTokenRepository } from "./infrastructure/drizzle-user-token.repository.js";
+import { DrizzleUserRepository } from "./infrastructure/drizzle-user.repository.js";
 import { BearerAuthGuard } from "./interface/http/bearer-auth.guard.js";
 import { MeController } from "./interface/http/me.controller.js";
+import { SignUpController } from "./interface/http/sign-up.controller.js";
 
 /** Registers the auth controllers (one per use case) and providers. */
 @Module({
-  controllers: [MeController],
+  imports: [EmailModule],
+  controllers: [MeController, SignUpController],
   providers: [
     { provide: SESSION_REPOSITORY, useClass: DrizzleSessionRepository },
+    { provide: USER_REPOSITORY, useClass: DrizzleUserRepository },
+    { provide: USER_TOKEN_REPOSITORY, useClass: DrizzleUserTokenRepository },
+    { provide: PASSWORD_HASHER, useClass: BcryptPasswordHasher },
     { provide: APP_GUARD, useClass: BearerAuthGuard },
     AuthenticateSession,
     CreateSession,
+    IssueAccountConfirmation,
+    SignUp,
   ],
-  exports: [CreateSession],
+  exports: [CreateSession, IssueAccountConfirmation],
 })
 export class AuthModule {}

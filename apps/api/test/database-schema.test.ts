@@ -134,6 +134,75 @@ describe("Database schema (migrations applied on PGlite)", () => {
     await expect(insertSession("e", false)).rejects.toThrow(/unique/i);
   });
 
+  it("creates the user_tokens table with its columns", async () => {
+    const columns = await columnsOf("user_tokens");
+
+    expect(Object.keys(columns).sort()).toEqual(
+      ["created_at", "expires_at", "id", "purpose", "token_hash", "used_at", "user_id"].sort(),
+    );
+    expect(columns.id).toMatchObject({ data_type: "uuid", is_nullable: "NO" });
+    expect(columns.user_id).toMatchObject({ data_type: "uuid", is_nullable: "NO" });
+    expect(columns.purpose).toMatchObject({ data_type: "USER-DEFINED", is_nullable: "NO" });
+    expect(columns.token_hash).toMatchObject({
+      data_type: "character",
+      character_maximum_length: 64,
+      is_nullable: "NO",
+    });
+    expect(columns.expires_at).toMatchObject({
+      data_type: "timestamp with time zone",
+      is_nullable: "NO",
+    });
+    expect(columns.used_at).toMatchObject({
+      data_type: "timestamp with time zone",
+      is_nullable: "YES",
+    });
+    expect(columns.created_at).toMatchObject({
+      data_type: "timestamp with time zone",
+      is_nullable: "NO",
+    });
+  });
+
+  it("limits user_tokens.purpose to email_confirmation and password_reset", async () => {
+    const { rows } = await database.client.query<{ value: string }>(
+      `SELECT unnest(enum_range(NULL::user_token_purpose))::text AS value`,
+    );
+
+    expect(rows.map((row) => row.value)).toEqual(["email_confirmation", "password_reset"]);
+  });
+
+  it("deletes the tokens of an account when the account is deleted, and keeps token_hash unique", async () => {
+    const { rows } = await database.client.query<{ id: string }>(
+      `INSERT INTO users (first_name, last_name, email, password_hash)
+       VALUES ('Ada', 'Lovelace', 'tokens@example.com', 'hash') RETURNING id`,
+    );
+    const userId = rows[0]?.id;
+    const insertToken = () =>
+      database.client.query(
+        `INSERT INTO user_tokens (user_id, purpose, token_hash, expires_at)
+         VALUES ($1, 'email_confirmation', repeat('f', 64), now() + interval '24 hours')`,
+        [userId],
+      );
+    await insertToken();
+    await expect(insertToken()).rejects.toThrow(/unique/i);
+
+    await database.client.query("DELETE FROM users WHERE id = $1", [userId]);
+
+    const tokens = await database.client.query("SELECT 1 FROM user_tokens WHERE user_id = $1", [
+      userId,
+    ]);
+    expect(tokens.rows).toHaveLength(0);
+  });
+
+  it("indexes user_tokens by user_id", async () => {
+    const { rows } = await database.client.query<{ indexdef: string }>(
+      "SELECT indexdef FROM pg_indexes WHERE tablename = 'user_tokens'",
+    );
+
+    expect(
+      rows.some((row) => !row.indexdef.includes("UNIQUE") && /\(user_id\)/.test(row.indexdef)),
+    ).toBe(true);
+  });
+
   it("indexes sessions by user_id and keeps token_hash unique", async () => {
     const { rows } = await database.client.query<{ indexdef: string }>(
       "SELECT indexdef FROM pg_indexes WHERE tablename = 'sessions'",
