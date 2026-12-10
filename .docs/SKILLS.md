@@ -11,14 +11,15 @@ Para saber qual skill usar em cada contexto, veja a tabela de [AGENTS.md](./AGEN
 
 ## Skills do projeto
 
-| Skill             | Para que serve                                                                                                                                                                                                         |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `feature-concept` | Entrevista profunda, uma pergunta por vez, até eliminar a ambiguidade de uma feature ou spec. Termina com um resumo do conceito confirmado pelo usuário.                                                               |
-| `create-spec`     | Cria uma spec nova em `./.specs/<nome>.md` a partir de um prompt, usando o template `./.specs/_template.md` e a entrevista da `feature-concept`. Não planeja nem implementa.                                           |
-| `breakdown-specs` | Quebra um prompt grande em várias specs pequenas e ordenadas por dependência, uma feature por spec (fatias verticais), valida a quebra com o usuário e cria cada spec com a `create-spec`. Não planeja nem implementa. |
-| `refine-spec`     | Refina uma spec de `./.specs/<nome>.md`: encontra lacunas, ambiguidades e contradições, esclarece com o usuário e reescreve a spec no formato padrão, pronta para a `implement-me`. Não planeja nem implementa.        |
-| `implement-me`    | Executa uma spec de `./.specs/<nome>.md` de ponta a ponta: lê o contexto, usa a `feature-concept`, salva o plano em `./.plans/`, implementa com TDD, roda o QA e entrega o relatório final.                            |
-| `commit-and-push` | Analisa as mudanças pendentes, gera a mensagem em Conventional Commits com o Claude como co-autor, faz `git add`, commit e push. Roda ao final de cada spec executada pela `implement-me`.                             |
+| Skill             | Para que serve                                                                                                                                                                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `feature-concept` | Entrevista profunda, uma pergunta por vez, até eliminar a ambiguidade de uma feature ou spec. Termina com um resumo do conceito confirmado pelo usuário.                                                                             |
+| `create-spec`     | Cria uma spec nova em `./.specs/<nome>.md` a partir de um prompt, usando o template `./.specs/_template.md` e a entrevista da `feature-concept`. Não planeja nem implementa.                                                         |
+| `breakdown-specs` | Quebra um prompt grande em várias specs pequenas e ordenadas por dependência, uma feature por spec (fatias verticais), valida a quebra com o usuário e cria cada spec com a `create-spec`. Não planeja nem implementa.               |
+| `refine-spec`     | Refina uma spec de `./.specs/<nome>.md`: encontra lacunas, ambiguidades e contradições, esclarece com o usuário e reescreve a spec no formato padrão, pronta para a `implement-me`. Não planeja nem implementa.                      |
+| `implement-me`    | Executa uma spec de `./.specs/<nome>.md` de ponta a ponta: lê o contexto, usa a `feature-concept`, salva o plano em `./.plans/`, implementa com TDD, roda o QA e entrega o relatório final.                                          |
+| `orchestrate-me`  | Implementa um intervalo de specs (ex.: `001-010`): ordena por dependência em ondas, refina todas com o usuário de uma vez e sobe um subagente em background, numa worktree própria, para cada spec. Integra os branches e roda o QA. |
+| `commit-and-push` | Analisa as mudanças pendentes, gera a mensagem em Conventional Commits com o Claude como co-autor, faz `git add`, commit e push. Roda ao final de cada spec executada pela `implement-me`.                                           |
 
 Para alterar uma delas, edite o `SKILL.md` correspondente.
 

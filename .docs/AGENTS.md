@@ -22,6 +22,7 @@ Antes de começar, identifique o contexto da tarefa e carregue as skills corresp
 | Quebrar um prompt grande em várias specs           | `breakdown-specs`                                          |
 | Refinar ou revisar uma spec (`./.specs/<nome>.md`) | `refine-spec`                                              |
 | Executar uma spec (`./.specs/<nome>.md`)           | `implement-me`                                             |
+| Executar várias specs em paralelo (ex.: `001-010`) | `orchestrate-me`                                           |
 | Commitar e enviar as mudanças pendentes            | `commit-and-push`                                          |
 | Planejamento ou refinamento de feature             | `feature-concept` (ver [RULES.md](./RULES.md))             |
 | Testes e desenvolvimento orientado a testes        | `tdd`                                                      |
