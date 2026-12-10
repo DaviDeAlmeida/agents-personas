@@ -37,6 +37,7 @@ O TypeScript 7 não expõe a API JavaScript do compilador. Por isso:
 - **Tailwind CSS 4**: estilização, via `@tailwindcss/vite`.
 - **shadcn/ui**: base do design system (ver [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)). Tema e utilitários ficam em `@repo/ui` (`@repo/ui/globals.css`, `@repo/ui/lib/utils`).
 - **date-fns**: manipulação de datas.
+- **TanStack Router**: roteamento com rotas por arquivo em `apps/app/src/routes/`. O plugin do Vite (`@tanstack/router-plugin`) gera `src/routeTree.gen.ts`, que é versionado e fica fora do ESLint e do Prettier. Páginas públicas ficam em `/auth/*` e privadas em `/app/*`; `/` redireciona para `/app`.
 - **TanStack Query**: queries e mutations (estado de servidor).
 - **TanStack Table**: tabelas.
 - **TanStack Charts**: gráficos.
@@ -47,11 +48,12 @@ Bibliotecas de feature (date-fns, TanStack Table e TanStack Charts) são instala
 
 ## Back-end (`apps/api`)
 
-- **NestJS**: criação da API (aplicação separada do front-end, ESM, porta 3000).
+- **NestJS**: criação da API (aplicação separada do front-end, ESM, porta 3000). Todos os endpoints ficam sob o prefixo `/api/v1` (ver [DEVELOPMENT.md](./DEVELOPMENT.md#versionamento-da-api)). O prefixo e o CORS são configurados em `configureApp` (`src/modules/shared/interface/http/configure-app.ts`), usado pelo `main.ts` e pelos testes. O CORS aceita só a origem de `APP_URL` (padrão `http://localhost:5173`).
 - **TypeScript**: tipagem e build (`tsc`).
 - **Drizzle**: ORM e migrations (`apps/api/drizzle/`, aplicadas com `npm run db:migrate`).
 - **bcrypt**: hash de senha (instalado pela primeira spec que o usar).
-- **Supabase**: autenticação, banco de dados e storage.
+- **Supabase**: banco de dados e storage.
+- **Autenticação própria**: contas e sessões ficam na própria API (módulo `auth`, Drizzle e bcrypt), com token de sessão Bearer. Decisão e regras de segurança em [ADR 0001](../.adrs/0001-own-authentication.md).
 - **Vitest**: testes unitários e de integração. Usa o SWC (`unplugin-swc`) para gerar os metadados de decorators nos testes.
 - **Supertest**: testes das rotas HTTP da API.
 - **OpenTelemetry + pino**: traces, métricas e logs estruturados enviados por OTLP (ver [DEVELOPMENT.md](./DEVELOPMENT.md)).
@@ -60,7 +62,6 @@ Bibliotecas de feature (date-fns, TanStack Table e TanStack Charts) são instala
 
 - **Vercel**: hospedagem do front-end e da API.
 - **Supabase Postgres**: banco de dados.
-- **Supabase Auth**: autenticação.
 - **Supabase Storage**: arquivos.
 - **Grafana (stack LGTM)**: observabilidade: logs (Loki), métricas (Mimir), traces (Tempo) (ver [DEVELOPMENT.md](./DEVELOPMENT.md)).
 
