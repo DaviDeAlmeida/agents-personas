@@ -7,6 +7,9 @@
     "DATABASE_URL",
     "LOG_LEVEL",
     "OTEL_*",
+    "EMAIL_FROM",
+    "MAILTRAP_*",
+    "RESEND_*",
     "PLAYWRIGHT_*",
     "CI"
   ],

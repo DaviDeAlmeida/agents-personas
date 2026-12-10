@@ -2,9 +2,9 @@
 
 | Campo         | Valor        |
 | ------------- | ------------ |
-| Status        | Pronta       |
+| Status        | Implementada |
 | Criada em     | 2026-12-09   |
-| Atualizada em | 2026-12-09   |
+| Atualizada em | 2026-12-10   |
 | Módulos       | shared (API) |
 
 ## Contexto
@@ -31,11 +31,12 @@ Oferecer um contrato único de envio de e-mail aos módulos da API. Saberemos qu
 - Validação das variáveis de ambiente do provedor ativo na inicialização da API.
 - Variáveis novas no `.env.example` da API e no `globalPassThroughEnv` do `turbo.json`.
 - Documentar em `.docs/ARCHITECTURE.md` o Mailtrap e o Resend na stack e em `.docs/DEVELOPMENT.md` como enviar e-mail por um módulo.
+- Utilitário de execução depois da resposta (DT02 do plano `orchestrate-002-010`): contrato `DeferredTasks` em `apps/api/src/modules/shared/domain/`, implementação no `DeferredTasksModule` global, que agenda uma tarefa para depois do envio da resposta HTTP e registra erro em log (`deferred_task.failed`) sem derrubar a requisição nem o processo, e o falso `ManualDeferredTasks` para os testes. `settle()` aguarda as tarefas pendentes. Usado pelas specs 008 e 010; uso documentado em `.docs/DEVELOPMENT.md`.
 
 ### Fora
 
 - Conteúdo de cada e-mail: coberto pela spec que o envia (`004-sign-up`, `006-sign-in`, `008-forgot-password`, `009-reset-password`, `010-resend-confirmation`).
-- Fila, reenvio automático ou agendamento: fora desta leva. O envio é feito dentro da requisição.
+- Fila, reenvio automático ou agendamento: fora desta leva. O envio é feito no mesmo processo da requisição (dentro dela ou, com `DeferredTasks`, logo depois da resposta), sem fila persistente.
 - Anexos, cópias (cc/bcc) e e-mails de marketing: fora desta leva.
 - Webhooks de entrega dos provedores: fora desta leva.
 - Configuração de domínio no Resend: tarefa de infra, fora desta leva.
@@ -135,14 +136,14 @@ Nenhum endpoint novo.
 
 ## Critérios de aceite
 
-- [ ] CA01: Dado `NODE_ENV=production` e `RESEND_API_KEY` definida, quando o `EmailModule` inicia, então o provedor ativo é o Resend; e dado `NODE_ENV=development` com as variáveis do Mailtrap, então o provedor ativo é o Mailtrap em sandbox (Vitest).
-- [ ] CA02: Dado o provedor Resend com o SDK simulado, quando envio uma mensagem, então `emails.send` recebe `from` = `EMAIL_FROM`, `to`, `subject`, `html` e `text`, e o resultado é `{ ok: true, messageId }` (Vitest).
-- [ ] CA03: Dado o provedor Mailtrap com o SDK simulado, quando envio uma mensagem, então o cliente foi criado com `sandbox: true` e `sandboxId` = `MAILTRAP_SANDBOX_ID`, e o resultado é `{ ok: true, messageId }` (Vitest).
-- [ ] CA04: Dado um provedor que falha (erro devolvido ou exceção), quando envio uma mensagem, então `send` não lança, devolve `{ ok: false, error }` e registra `email.failed` sem o endereço completo do destinatário (Vitest).
-- [ ] CA05: Dado a falta de uma variável obrigatória do provedor ativo, quando o `EmailModule` inicia, então a inicialização falha com erro que cita o nome da variável (Vitest).
-- [ ] CA06: Dado o layout base, quando interpolo `<script>alert(1)</script>`, então o HTML gerado contém o texto escapado e o texto puro contém o mesmo conteúdo legível (Vitest).
-- [ ] CA07: Dado o `EmailService` falso em memória, quando um teste envia uma mensagem, então ela fica disponível para inspeção e nenhuma chamada de rede acontece (Vitest).
-- [ ] CA08: Dado o repositório com as mudanças, quando rodo os comandos de `.docs/QA.md` na raiz, então todos saem com código 0 sem credenciais do Mailtrap ou do Resend.
+- [x] CA01: Dado `NODE_ENV=production` e `RESEND_API_KEY` definida, quando o `EmailModule` inicia, então o provedor ativo é o Resend; e dado `NODE_ENV=development` com as variáveis do Mailtrap, então o provedor ativo é o Mailtrap em sandbox (Vitest).
+- [x] CA02: Dado o provedor Resend com o SDK simulado, quando envio uma mensagem, então `emails.send` recebe `from` = `EMAIL_FROM`, `to`, `subject`, `html` e `text`, e o resultado é `{ ok: true, messageId }` (Vitest).
+- [x] CA03: Dado o provedor Mailtrap com o SDK simulado, quando envio uma mensagem, então o cliente foi criado com `sandbox: true` e `sandboxId` = `MAILTRAP_SANDBOX_ID`, e o resultado é `{ ok: true, messageId }` (Vitest).
+- [x] CA04: Dado um provedor que falha (erro devolvido ou exceção), quando envio uma mensagem, então `send` não lança, devolve `{ ok: false, error }` e registra `email.failed` sem o endereço completo do destinatário (Vitest).
+- [x] CA05: Dado a falta de uma variável obrigatória do provedor ativo, quando o `EmailModule` inicia, então a inicialização falha com erro que cita o nome da variável (Vitest).
+- [x] CA06: Dado o layout base, quando interpolo `<script>alert(1)</script>`, então o HTML gerado contém o texto escapado e o texto puro contém o mesmo conteúdo legível (Vitest).
+- [x] CA07: Dado o `EmailService` falso em memória, quando um teste envia uma mensagem, então ela fica disponível para inspeção e nenhuma chamada de rede acontece (Vitest).
+- [x] CA08: Dado o repositório com as mudanças, quando rodo os comandos de `.docs/QA.md` na raiz, então todos saem com código 0 sem credenciais do Mailtrap ou do Resend.
 
 ## Questões em aberto
 
