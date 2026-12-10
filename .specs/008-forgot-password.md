@@ -2,9 +2,9 @@
 
 | Campo         | Valor           |
 | ------------- | --------------- |
-| Status        | Pronta          |
+| Status        | Implementada    |
 | Criada em     | 2026-12-09      |
-| Atualizada em | 2026-12-09      |
+| Atualizada em | 2026-12-10      |
 | Módulos       | auth (API); APP |
 
 ## Contexto
@@ -138,14 +138,14 @@ Integração: `EmailService` de `003-email-service` (template `password-reset`).
 
 ## Critérios de aceite
 
-- [ ] CA01: Dado uma conta confirmada, quando faço `POST /api/v1/auth/forgot-password` com o e-mail (com maiúsculas e espaços), então recebo 202 com a mensagem neutra, `user_tokens` tem um token `password_reset` só com o hash e `expires_at` = criação + 1 h, e o `EmailService` falso recebeu `password-reset` com o link `APP_URL/auth/reset-password?token=<token>` (Vitest + Supertest + PGlite).
-- [ ] CA02: Dado um e-mail sem conta, quando faço o pedido, então recebo a mesma resposta 202, nenhum token é gravado e nenhum e-mail é enviado (Vitest + Supertest + PGlite).
-- [ ] CA03: Dado uma conta não confirmada, quando faço o pedido, então o token é gravado e o e-mail é enviado como no CA01 (Vitest + Supertest + PGlite).
-- [ ] CA04: Dado dois pedidos seguidos para a mesma conta, quando inspeciono `user_tokens`, então só existe o token `password_reset` do segundo pedido (Vitest + PGlite).
-- [ ] CA05: Dado o `EmailService` lento ou falhando, quando faço o pedido, então a resposta 202 chega sem esperar o envio, e a senha e a sessão atual da conta não mudam (Vitest + Supertest + PGlite).
-- [ ] CA06: Dado a página `/auth/sign-in`, quando ativo "Forgot password?", então vou para `/auth/forgot-password`; e quando envio um e-mail com a API simulada respondendo 202, vejo "Check your email" com o e-mail informado (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA07: Dado e-mail vazio ou inválido, quando envio o formulário, então vejo o erro no campo e nenhuma requisição é feita; e com sessão válida, quando abro `/auth/forgot-password`, vou para `/app` (Vitest + Testing Library).
-- [ ] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/auth/forgot-password`, então não há rolagem horizontal e o formulário é operável só pelo teclado; e os comandos de `.docs/QA.md` passam (Playwright).
+- [x] CA01: Dado uma conta confirmada, quando faço `POST /api/v1/auth/forgot-password` com o e-mail (com maiúsculas e espaços), então recebo 202 com a mensagem neutra, `user_tokens` tem um token `password_reset` só com o hash e `expires_at` = criação + 1 h, e o `EmailService` falso recebeu `password-reset` com o link `APP_URL/auth/reset-password?token=<token>` (Vitest + Supertest + PGlite).
+- [x] CA02: Dado um e-mail sem conta, quando faço o pedido, então recebo a mesma resposta 202, nenhum token é gravado e nenhum e-mail é enviado (Vitest + Supertest + PGlite).
+- [x] CA03: Dado uma conta não confirmada, quando faço o pedido, então o token é gravado e o e-mail é enviado como no CA01 (Vitest + Supertest + PGlite).
+- [x] CA04: Dado dois pedidos seguidos para a mesma conta, quando inspeciono `user_tokens`, então só existe o token `password_reset` do segundo pedido (Vitest + PGlite).
+- [x] CA05: Dado o `EmailService` lento ou falhando, quando faço o pedido, então a resposta 202 chega sem esperar o envio, e a senha e a sessão atual da conta não mudam (Vitest + Supertest + PGlite).
+- [x] CA06: Dado a página `/auth/sign-in`, quando ativo "Forgot password?", então vou para `/auth/forgot-password`; e quando envio um e-mail com a API simulada respondendo 202, vejo "Check your email" com o e-mail informado (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA07: Dado e-mail vazio ou inválido, quando envio o formulário, então vejo o erro no campo e nenhuma requisição é feita; e com sessão válida, quando abro `/auth/forgot-password`, vou para `/app` (Vitest + Testing Library).
+- [x] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/auth/forgot-password`, então não há rolagem horizontal e o formulário é operável só pelo teclado; e os comandos de `.docs/QA.md` passam (Playwright).
 
 ## Questões em aberto
 

@@ -144,6 +144,8 @@ await deferredTasks.settle();
 // ... asserções sobre o e-mail enviado; falhas ficam em deferredTasks.failures
 ```
 
+Nos testes de integração, passe-o ao `createTestApp({ deferredTasks })` (ex.: `test/auth/forgot-password.test.ts`).
+
 ## Formulários e validação
 
 ### API: erro de validação padrão

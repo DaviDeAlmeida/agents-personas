@@ -102,6 +102,8 @@ test.describe("/auth/sign-in", () => {
     await expect(page.getByLabel("Password")).toBeFocused();
     await page.keyboard.type("wrong-password");
     await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Forgot password?" })).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Sign in" })).toBeFocused();
     await page.keyboard.press("Enter");
 
