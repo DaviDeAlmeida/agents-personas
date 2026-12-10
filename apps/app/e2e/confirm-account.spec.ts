@@ -37,8 +37,9 @@ test.describe("/auth/confirm-account", () => {
     page,
   }) => {
     const requests = await mockConfirm(page, { status: 200, body: SESSION });
-    await page.goto("/auth/sign-up");
-    await expect(page.getByRole("heading", { name: "Create your account" })).toBeVisible();
+    // A page that stays open with a session (sign-up would send a signed-in person to /app).
+    await page.goto("/foo");
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
 
     await page.goto("/auth/confirm-account?token=abc");
 
@@ -51,7 +52,7 @@ test.describe("/auth/confirm-account", () => {
 
     // The confirmation link is not in the history: "back" skips it.
     await page.goBack();
-    await expect(page).toHaveURL(/\/auth\/sign-up$/);
+    await expect(page).toHaveURL(/\/foo$/);
   });
 
   test("shows the confirming state while the API answers", async ({ page }) => {

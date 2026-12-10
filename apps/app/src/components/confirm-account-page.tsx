@@ -1,11 +1,12 @@
 import { Button } from "@repo/ui/components/button";
 import { CardContent, CardDescription, CardHeader } from "@repo/ui/components/card";
-import { getRouteApi, Link } from "@tanstack/react-router";
+import { getRouteApi } from "@tanstack/react-router";
 import { type Ref, useCallback, useEffect, useRef } from "react";
 import { useConfirmAccount } from "../hooks/use-confirm-account";
 import { useDocumentTitle } from "../hooks/use-document-title";
 import { useStartSession } from "../hooks/use-start-session";
 import { ApiError } from "../lib/api-client";
+import { TextLink } from "./text-link";
 
 type ConfirmState = "confirming" | "invalid" | "error";
 
@@ -109,12 +110,7 @@ function InvalidLink({ headingRef }: StateProps) {
         </h1>
       </CardHeader>
       <CardContent>
-        <Link
-          to="/auth/sign-up"
-          className="rounded-sm font-medium text-foreground underline decoration-powder-blue decoration-2 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          Create an account
-        </Link>
+        <TextLink to="/auth/sign-up">Create an account</TextLink>
       </CardContent>
     </>
   );

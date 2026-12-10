@@ -16,6 +16,7 @@ export const PASSWORD_HINT =
   "At least 8 characters, with an uppercase letter, a number and a symbol.";
 
 export const PASSWORD_MESSAGES = {
+  required: "Password is required.",
   tooShort: "Password must be at least 8 characters.",
   tooLong: "Password must be 72 bytes or fewer.",
   weak: "Password must include an uppercase letter, a number and a symbol.",
@@ -26,10 +27,15 @@ const DIGIT = /[0-9]/;
 const SYMBOL = /[^\p{L}\p{N}]/u;
 const encoder = new TextEncoder();
 
+/** Size of the password in UTF-8 bytes, the unit of the 72-byte bcrypt limit. */
+export function passwordBytes(password: string): number {
+  return encoder.encode(password).length;
+}
+
 /** The first rule the password breaks, as an en-US message, or null when it follows the policy. */
 export function passwordPolicyError(password: string): string | null {
   if ([...password].length < PASSWORD_MIN_CHARACTERS) return PASSWORD_MESSAGES.tooShort;
-  if (encoder.encode(password).length > PASSWORD_MAX_BYTES) return PASSWORD_MESSAGES.tooLong;
+  if (passwordBytes(password) > PASSWORD_MAX_BYTES) return PASSWORD_MESSAGES.tooLong;
   if (!UPPERCASE.test(password) || !DIGIT.test(password) || !SYMBOL.test(password)) {
     return PASSWORD_MESSAGES.weak;
   }

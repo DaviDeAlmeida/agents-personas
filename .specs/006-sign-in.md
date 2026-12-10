@@ -2,9 +2,9 @@
 
 | Campo         | Valor           |
 | ------------- | --------------- |
-| Status        | Pronta          |
+| Status        | Implementada    |
 | Criada em     | 2026-12-09      |
-| Atualizada em | 2026-12-09      |
+| Atualizada em | 2026-12-10      |
 | Módulos       | auth (API); APP |
 
 ## Contexto
@@ -157,14 +157,14 @@ Integração: `EmailService` de `003-email-service` (template `new-session`).
 
 ## Critérios de aceite
 
-- [ ] CA01: Dado uma conta confirmada, quando faço `POST /api/v1/auth/sign-in` com credenciais válidas (e-mail com maiúsculas e espaços), então recebo 200 com `sessionToken` e `user`, o token autentica em `/api/v1/auth/me` e o `EmailService` falso recebeu `new-session` com data UTC e dispositivo (Vitest + Supertest + PGlite).
-- [ ] CA02: Dado uma sessão aberta da conta, quando faço sign-in de novo, então o token anterior recebe 401 e só o novo autentica (Vitest + Supertest + PGlite).
-- [ ] CA03: Dado um e-mail sem conta e, separadamente, uma senha incorreta, quando faço sign-in, então recebo em ambos 401 com "Invalid email or password", nenhuma sessão é criada e nenhum e-mail é enviado (Vitest + Supertest + PGlite).
-- [ ] CA04: Dado uma conta não confirmada, quando faço sign-in com a senha correta, então recebo 403 com "Email not confirmed", nenhuma sessão é criada e nenhum e-mail é enviado (Vitest + Supertest + PGlite).
-- [ ] CA05: Dado o `EmailService` falhando, quando faço sign-in válido, então recebo 200 e a sessão existe (Vitest + Supertest + PGlite).
-- [ ] CA06: Dado a API simulada, quando envio credenciais em `/auth/sign-in` e ela responde 200, então `sessionToken` fica no localStorage e vou para `/app`; quando responde 401, vejo "Invalid email or password." com a senha limpa; quando responde 403, vejo o aviso de confirmação (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA07: Dado nenhum `sessionToken`, ou um token para o qual a API simulada responde 401 em `/auth/me`, quando abro `/app`, então vou para `/auth/sign-in` sem ver o conteúdo privado e o token é removido; e com sessão válida, quando abro `/auth/sign-in` ou `/auth/sign-up`, vou para `/app` (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/auth/sign-in`, então não há rolagem horizontal, os links entre sign-in e sign-up funcionam e o formulário é operável só pelo teclado; e os comandos de `.docs/QA.md` passam (Playwright).
+- [x] CA01: Dado uma conta confirmada, quando faço `POST /api/v1/auth/sign-in` com credenciais válidas (e-mail com maiúsculas e espaços), então recebo 200 com `sessionToken` e `user`, o token autentica em `/api/v1/auth/me` e o `EmailService` falso recebeu `new-session` com data UTC e dispositivo (Vitest + Supertest + PGlite).
+- [x] CA02: Dado uma sessão aberta da conta, quando faço sign-in de novo, então o token anterior recebe 401 e só o novo autentica (Vitest + Supertest + PGlite).
+- [x] CA03: Dado um e-mail sem conta e, separadamente, uma senha incorreta, quando faço sign-in, então recebo em ambos 401 com "Invalid email or password", nenhuma sessão é criada e nenhum e-mail é enviado (Vitest + Supertest + PGlite).
+- [x] CA04: Dado uma conta não confirmada, quando faço sign-in com a senha correta, então recebo 403 com "Email not confirmed", nenhuma sessão é criada e nenhum e-mail é enviado (Vitest + Supertest + PGlite).
+- [x] CA05: Dado o `EmailService` falhando, quando faço sign-in válido, então recebo 200 e a sessão existe (Vitest + Supertest + PGlite).
+- [x] CA06: Dado a API simulada, quando envio credenciais em `/auth/sign-in` e ela responde 200, então `sessionToken` fica no localStorage e vou para `/app`; quando responde 401, vejo "Invalid email or password." com a senha limpa; quando responde 403, vejo o aviso de confirmação (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA07: Dado nenhum `sessionToken`, ou um token para o qual a API simulada responde 401 em `/auth/me`, quando abro `/app`, então vou para `/auth/sign-in` sem ver o conteúdo privado e o token é removido; e com sessão válida, quando abro `/auth/sign-in` ou `/auth/sign-up`, vou para `/app` (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/auth/sign-in`, então não há rolagem horizontal, os links entre sign-in e sign-up funcionam e o formulário é operável só pelo teclado; e os comandos de `.docs/QA.md` passam (Playwright).
 
 ## Questões em aberto
 

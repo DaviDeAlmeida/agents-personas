@@ -1,37 +1,14 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createMemoryHistory } from "@tanstack/react-router";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { StrictMode } from "react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { App } from "../app";
 import { CURRENT_USER_QUERY_KEY } from "../hooks/use-current-user";
-import { createAppRouter } from "../router";
+import { jsonResponse, renderApp } from "../test/render-app";
 
 const USER = { id: "user-1", firstName: "Ada", lastName: "Lovelace", email: "ada@example.com" };
 const SESSION = { sessionToken: "new-session-token", user: USER };
 const INVALID_LINK = { statusCode: 400, message: "Invalid or expired link" };
 
-function jsonResponse(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 /** Renders the app at `url` inside StrictMode, like main.tsx (RN06). */
-function renderAt(url: string) {
-  const history = createMemoryHistory({ initialEntries: [url] });
-  const router = createAppRouter({ history });
-  const queryClient = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
-  render(
-    <StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <App router={router} />
-      </QueryClientProvider>
-    </StrictMode>,
-  );
-  return { history, router, queryClient };
-}
+const renderAt = (url: string) => renderApp(url, { strict: true });
 
 const heading = (name: string) => screen.findByRole("heading", { level: 1, name });
 

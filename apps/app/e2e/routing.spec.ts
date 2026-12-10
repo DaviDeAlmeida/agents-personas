@@ -1,4 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { mockSignedIn } from "./support/session";
+
+// /app/* requires a session (006-sign-in): every test here runs signed in.
+test.beforeEach(async ({ page }) => {
+  await mockSignedIn(page);
+});
 
 test("/ redirects to /app and shows the Home page inside the app layout", async ({ page }) => {
   await page.goto("/");

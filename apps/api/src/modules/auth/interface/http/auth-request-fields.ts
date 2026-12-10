@@ -5,7 +5,11 @@ import {
   normalizeEmail,
   normalizeName,
 } from "../../domain/account-rules.js";
-import { PASSWORD_MESSAGES, passwordPolicyError } from "../../domain/password-policy.js";
+import {
+  PASSWORD_MAX_BYTES,
+  PASSWORD_MESSAGES,
+  passwordPolicyError,
+} from "../../domain/password-policy.js";
 
 /**
  * Zod fields of the auth request bodies, built on the domain rules. Compose them with `z.object`
@@ -37,6 +41,19 @@ export function emailField() {
     .transform(normalizeEmail)
     .superRefine((email, ctx) => {
       addMessage(emailError(email), ctx);
+    });
+}
+
+/**
+ * The password of an existing account (sign-in, 006-sign-in RN01): only required and at most 72
+ * bytes, without the strength policy, which applies only to new passwords. Never trimmed.
+ */
+export function currentPasswordField() {
+  return z
+    .string({ error: PASSWORD_MESSAGES.required })
+    .min(1, { error: PASSWORD_MESSAGES.required })
+    .refine((password) => Buffer.byteLength(password, "utf8") <= PASSWORD_MAX_BYTES, {
+      error: PASSWORD_MESSAGES.tooLong,
     });
 }
 

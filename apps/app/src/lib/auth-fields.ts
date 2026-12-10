@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { PASSWORD_MESSAGES, passwordPolicyError } from "./password-policy";
+import {
+  PASSWORD_MAX_BYTES,
+  PASSWORD_MESSAGES,
+  passwordBytes,
+  passwordPolicyError,
+} from "./password-policy";
 
 /**
  * Zod fields of the auth forms (004-sign-up, RN01, RN02 and RN04), with the same rules and
@@ -41,6 +46,19 @@ export function emailField() {
       else if ([...email].length > EMAIL_MAX_CHARACTERS) {
         check("Must be 254 characters or fewer.", ctx);
       } else if (!EMAIL_PATTERN.test(email)) check("Enter a valid email address.", ctx);
+    });
+}
+
+/**
+ * The password of an existing account (sign-in, 006-sign-in RN01): only required and at most 72
+ * bytes, without the strength policy. Never trimmed. Same messages as the API.
+ */
+export function currentPasswordField() {
+  return z
+    .string()
+    .min(1, { error: PASSWORD_MESSAGES.required })
+    .refine((password) => passwordBytes(password) <= PASSWORD_MAX_BYTES, {
+      error: PASSWORD_MESSAGES.tooLong,
     });
 }
 

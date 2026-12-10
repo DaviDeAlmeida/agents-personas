@@ -1,30 +1,13 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createMemoryHistory } from "@tanstack/react-router";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { App } from "../app";
-import { createAppRouter } from "../router";
+import { jsonResponse, renderApp } from "../test/render-app";
 
 const NEUTRAL_RESPONSE = { message: "Check your email to confirm your account." };
 
-function jsonResponse(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 async function renderSignUp() {
-  const router = createAppRouter({
-    history: createMemoryHistory({ initialEntries: ["/auth/sign-up"] }),
-  });
-  const queryClient = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
-  render(
-    <QueryClientProvider client={queryClient}>
-      <App router={router} />
-    </QueryClientProvider>,
-  );
+  const rendered = renderApp("/auth/sign-up");
   await screen.findByRole("heading", { level: 1, name: "Create your account" });
+  return rendered;
 }
 
 const field = (name: string) => screen.getByLabelText(name);

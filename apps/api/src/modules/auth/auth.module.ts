@@ -5,6 +5,7 @@ import { AuthenticateSession } from "./application/authenticate-session.use-case
 import { ConfirmAccount } from "./application/confirm-account.use-case.js";
 import { CreateSession } from "./application/create-session.use-case.js";
 import { IssueAccountConfirmation } from "./application/issue-account-confirmation.use-case.js";
+import { SignIn } from "./application/sign-in.use-case.js";
 import { SignUp } from "./application/sign-up.use-case.js";
 import { PASSWORD_HASHER } from "./domain/password-hasher.js";
 import { SESSION_REPOSITORY } from "./domain/session.repository.js";
@@ -17,12 +18,13 @@ import { DrizzleUserRepository } from "./infrastructure/drizzle-user.repository.
 import { BearerAuthGuard } from "./interface/http/bearer-auth.guard.js";
 import { ConfirmAccountController } from "./interface/http/confirm-account.controller.js";
 import { MeController } from "./interface/http/me.controller.js";
+import { SignInController } from "./interface/http/sign-in.controller.js";
 import { SignUpController } from "./interface/http/sign-up.controller.js";
 
 /** Registers the auth controllers (one per use case) and providers. */
 @Module({
   imports: [EmailModule],
-  controllers: [ConfirmAccountController, MeController, SignUpController],
+  controllers: [ConfirmAccountController, MeController, SignInController, SignUpController],
   providers: [
     { provide: SESSION_REPOSITORY, useClass: DrizzleSessionRepository },
     { provide: USER_REPOSITORY, useClass: DrizzleUserRepository },
@@ -33,6 +35,7 @@ import { SignUpController } from "./interface/http/sign-up.controller.js";
     ConfirmAccount,
     CreateSession,
     IssueAccountConfirmation,
+    SignIn,
     SignUp,
   ],
   exports: [CreateSession, IssueAccountConfirmation],
