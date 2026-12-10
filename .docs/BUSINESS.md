@@ -38,3 +38,5 @@ A lista não é fechada: novos conectores devem poder ser adicionados sem altera
 - **Expert**: agente especialista em um cargo ou área da empresa.
 - **Conector**: integração com uma fonte externa de dados.
 - **Pedido**: tarefa que o usuário solicita a um expert.
+- **Conta**: cadastro de uma pessoa usuária, identificada pelo e-mail (único), com nome, sobrenome e senha. Tabela `users`.
+- **Sessão**: acesso aberto de uma conta, representado por um token Bearer guardado no navegador. Vale 7 dias, sem renovação pelo uso, e cada conta tem no máximo uma sessão aberta: abrir uma nova encerra a anterior. Tabela `sessions`.

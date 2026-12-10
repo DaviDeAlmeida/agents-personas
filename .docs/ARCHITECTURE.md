@@ -81,3 +81,8 @@ Bibliotecas de feature (date-fns, TanStack Table e TanStack Charts) são instala
 
 - **PostgreSQL** (gerenciado pelo Supabase), acessado pelo back-end via Drizzle.
 - O schema do Drizzle fica em `apps/api/src/modules/shared/infrastructure/database/schema.ts`. Gere uma migration com `npm run db:generate -w api` e aplique com `npm run db:migrate`.
+
+## Estratégia de testes
+
+- **API, com banco: PGlite.** Os testes de integração da API (Vitest + Supertest) rodam sobre o **PGlite** (`@electric-sql/pglite`, Postgres em WASM, em memória), com todas as migrations de `apps/api/drizzle/` aplicadas pelo migrator do Drizzle. O `DatabaseModule` (`shared/infrastructure/database`) fornece a instância do Drizzle pelo token `DATABASE`, e os testes trocam esse provider pelo PGlite. Assim nenhum teste depende do Postgres do Supabase nem do Docker.
+- **APP, E2E: API simulada com `page.route`.** Os testes do Playwright não sobem a API: cada teste intercepta as chamadas a `VITE_API_URL` com `page.route` e responde com o contrato da API. O `test:e2e` sobe só o APP.

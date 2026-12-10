@@ -1,22 +1,19 @@
 import type { INestApplication } from "@nestjs/common";
-import { Test } from "@nestjs/testing";
 import request from "supertest";
 import type { App } from "supertest/types.js";
-import { AppModule } from "../src/app.module.js";
-import { configureApp } from "../src/modules/shared/interface/http/configure-app.js";
+import { createTestApp, type TestApp } from "./support/test-app.js";
 
 describe("API v1", () => {
+  let testApp: TestApp;
   let app: INestApplication<App>;
 
   beforeAll(async () => {
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
-    app = moduleRef.createNestApplication();
-    configureApp(app);
-    await app.init();
+    testApp = await createTestApp();
+    app = testApp.app;
   });
 
   afterAll(async () => {
-    await app.close();
+    await testApp.close();
   });
 
   it("answers GET /api/v1 with a hello world JSON message", async () => {
