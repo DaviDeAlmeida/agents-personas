@@ -40,6 +40,9 @@ yarn-error.log*
 # Claude Code: links locais para .agents/skills (ver .docs/SKILLS.md)
 .claude/skills/
 
+# orchestrate-me: progresso local dos subagentes
+.orchestration/
+
 # Playwright
 playwright-report
 test-results
