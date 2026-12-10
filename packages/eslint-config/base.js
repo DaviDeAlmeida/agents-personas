@@ -18,6 +18,7 @@ export function baseConfig(tsconfigRootDir) {
       "**/coverage/**",
       "**/playwright-report/**",
       "**/test-results/**",
+      "**/routeTree.gen.ts",
     ]),
     js.configs.recommended,
     tseslint.configs.recommendedTypeChecked,

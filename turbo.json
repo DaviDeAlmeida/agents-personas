@@ -1,7 +1,15 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
-  "globalPassThroughEnv": ["PORT", "DATABASE_URL", "LOG_LEVEL", "OTEL_*", "PLAYWRIGHT_*", "CI"],
+  "globalPassThroughEnv": [
+    "PORT",
+    "APP_URL",
+    "DATABASE_URL",
+    "LOG_LEVEL",
+    "OTEL_*",
+    "PLAYWRIGHT_*",
+    "CI"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

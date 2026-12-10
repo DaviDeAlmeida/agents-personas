@@ -2,9 +2,9 @@
 
 | Campo         | Valor                                                   |
 | ------------- | ------------------------------------------------------- |
-| Status        | Pronta                                                  |
+| Status        | Implementada                                            |
 | Criada em     | 2026-12-09                                              |
-| Atualizada em | 2026-12-09                                              |
+| Atualizada em | 2026-12-10                                              |
 | Módulos       | shared (API); roteamento do APP (sem módulo de domínio) |
 
 ## Contexto
@@ -62,7 +62,7 @@ Não há autenticação nesta spec: todas as rotas são abertas.
 ### Fluxos alternativos
 
 - FA01: O visitante abre uma rota inexistente do APP (ex.: `/foo`) → o APP mostra "Page not found" com um link "Go to home" para `/app`.
-- FA02: Um cliente faz `GET http://localhost:3000/` → a API responde 404 em JSON.
+- FA02: Um cliente faz `GET http://localhost:3000/` → a API responde 404. O contrato da API vale só sob `/api/v1`; fora do prefixo, o 404 é o padrão do Express (HTML), sem formato garantido.
 - FA03: Um navegador em outra origem (ex.: `http://evil.test`) faz preflight para a API → a resposta não traz `Access-Control-Allow-Origin`.
 
 ## Regras de negócio
@@ -91,7 +91,7 @@ Variáveis de ambiente:
 | Situação                                          | Comportamento esperado                        | Mensagem ao usuário                  |
 | ------------------------------------------------- | --------------------------------------------- | ------------------------------------ |
 | Rota inexistente no APP (ex.: `/foo`)             | Página de não encontrado com link para `/app` | "Page not found" e link "Go to home" |
-| `GET /` na API                                    | 404 padrão do NestJS em JSON                  | `{ "statusCode": 404, ... }`         |
+| `GET /` na API                                    | 404 padrão do Express (fora do contrato)      | Não se aplica                        |
 | Rota inexistente sob `/api/v1` (ex.: `/api/v1/x`) | 404 padrão do NestJS em JSON                  | `{ "statusCode": 404, ... }`         |
 | Preflight de origem diferente de `APP_URL`        | Resposta sem `Access-Control-Allow-Origin`    | Erro de CORS no console do navegador |
 | `APP_URL` ausente                                 | CORS usa `http://localhost:5173`              | Não se aplica                        |
@@ -115,7 +115,7 @@ Telas em `apps/app`, seguindo `.docs/DESIGN.md` e `.docs/DESIGN_SYSTEM.md` (some
 | ------- | ----------- | ----------------------------- | ---------------------------------------------------------------------------- |
 | GET     | `/api/v1`   | Hello world da API versionada | 200 `{ "message": "Hello World" }` com `Content-Type: application/json`      |
 | OPTIONS | `/api/v1/*` | Preflight de CORS             | 204 com `Access-Control-Allow-Origin: <APP_URL>` quando a origem é `APP_URL` |
-| GET     | `/`         | Removida                      | 404 em JSON                                                                  |
+| GET     | `/`         | Removida                      | 404, fora do contrato da API                                                 |
 
 ## Requisitos não funcionais
 
@@ -126,7 +126,7 @@ Telas em `apps/app`, seguindo `.docs/DESIGN.md` e `.docs/DESIGN_SYSTEM.md` (some
 
 ## Critérios de aceite
 
-- [ ] CA01: Dado a API rodando, quando faço `GET /api/v1`, então recebo 200 com `{ "message": "Hello World" }` em JSON; e quando faço `GET /`, recebo 404 em JSON (Vitest + Supertest).
+- [ ] CA01: Dado a API rodando, quando faço `GET /api/v1`, então recebo 200 com `{ "message": "Hello World" }` em JSON; e quando faço `GET /`, recebo 404; e quando faço `GET /api/v1/x`, recebo 404 em JSON (Vitest + Supertest).
 - [ ] CA02: Dado a API com `APP_URL=http://localhost:5173`, quando faço `OPTIONS /api/v1` com `Origin: http://localhost:5173` pedindo o header `Authorization`, então a resposta traz `Access-Control-Allow-Origin: http://localhost:5173` e permite `Authorization`; e com `Origin: http://evil.test`, a resposta não traz `Access-Control-Allow-Origin` (Vitest + Supertest).
 - [ ] CA03: Dado o APP rodando, quando abro `/`, então a URL vira `/app` e vejo um heading de nível 1 "Home" dentro de um `<main>`, abaixo de um `<header>` com "Agents Personas" (Vitest + Testing Library e Playwright).
 - [ ] CA04: Dado o APP rodando, quando abro `/foo`, então vejo o heading "Page not found"; e quando ativo o link "Go to home", vou para `/app` (Vitest + Testing Library e Playwright).

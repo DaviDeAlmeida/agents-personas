@@ -8,6 +8,28 @@ Regras aplicadas sempre que qualquer código for criado, alterado ou corrigido.
 - **DRY sem abstração prematura (WET):** duplicar uma lógica uma vez é aceitável; na terceira ocorrência, extraia para uma abstração compartilhada.
 - **TDD:** escreva o teste antes da implementação.
 
+## Idioma
+
+O produto é escrito em **inglês (en-US)**; a documentação do projeto, em **português (pt-BR)**.
+
+| Em en-US                                        | Em pt-BR                   |
+| ----------------------------------------------- | -------------------------- |
+| Código, identificadores e nomes de arquivos     | `.docs/`                   |
+| Rotas do APP (ex.: `/auth/sign-in`) e endpoints | `.specs/` e `.plans/`      |
+| Textos da interface e títulos de página         | `.adrs/`                   |
+| Mensagens de erro da API                        | Skills (`.agents/skills/`) |
+| E-mails enviados às pessoas usuárias            |                            |
+| Logs, nomes de testes e mensagens de commit     |                            |
+
+O documento HTML do APP declara `lang="en"`.
+
+## Versionamento da API
+
+- Todo endpoint fica sob o prefixo global `/api/v1`.
+- Endpoints de um domínio ficam em `/api/v1/<dominio>/*` (ex.: `/api/v1/auth/sign-in`).
+- Uma nova versão (`/api/v2`) só é criada para mudança incompatível de contrato.
+- O contrato da API vale só sob o prefixo: rotas inexistentes em `/api/v1/*` respondem 404 em JSON; fora do prefixo não há rotas.
+
 ## Organização: vertical slices
 
 A aplicação é dividida por **domínio**, e cada domínio é um módulo: `experts`, `connectors`, `accounts` etc.

@@ -11,3 +11,4 @@ skills-lock.json
 supabase/.temp
 supabase/.branches
 apps/api/drizzle/meta
+apps/app/src/routeTree.gen.ts
