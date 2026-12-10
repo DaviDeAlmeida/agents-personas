@@ -4,7 +4,7 @@ Fluxo de trabalho obrigatório para qualquer tarefa de desenvolvimento.
 
 As specs ficam em `./.specs/<nome-da-spec>.md` e seguem o template `./.specs/_template.md`. Ciclo de uma spec:
 
-1. `create-spec`: cria a spec a partir de um prompt.
+1. `create-spec`: cria a spec a partir de um prompt. Se o prompt cobrir mais de uma feature (ex.: autenticação inteira, CRUD de produtos), use `breakdown-specs`: ela quebra o prompt em várias specs pequenas e ordenadas, uma feature por spec, e cria cada uma com a `create-spec`.
 2. `refine-spec`: refina uma spec existente até a seção **Questões em aberto** ficar vazia.
 3. `implement-me`: executa a spec seguindo todo o fluxo abaixo.
 

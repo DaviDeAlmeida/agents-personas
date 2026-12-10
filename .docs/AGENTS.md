@@ -19,6 +19,7 @@ Antes de começar, identifique o contexto da tarefa e carregue as skills corresp
 | -------------------------------------------------- | ---------------------------------------------------------- |
 | Qualquer criação ou mudança de UI                  | `frontend-design` e `web-design-guidelines` (obrigatórias) |
 | Criar uma spec a partir de um prompt               | `create-spec`                                              |
+| Quebrar um prompt grande em várias specs           | `breakdown-specs`                                          |
 | Refinar ou revisar uma spec (`./.specs/<nome>.md`) | `refine-spec`                                              |
 | Executar uma spec (`./.specs/<nome>.md`)           | `implement-me`                                             |
 | Commitar e enviar as mudanças pendentes            | `commit-and-push`                                          |
