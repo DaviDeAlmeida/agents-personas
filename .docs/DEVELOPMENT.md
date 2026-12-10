@@ -65,6 +65,14 @@ Toda mudança termina com testes que cobrem os comportamentos alterados:
 - **Unitários e de integração:** Vitest. Rotas HTTP da API com Supertest.
 - **End-to-end:** Playwright.
 
+## Testes com banco e com a API
+
+Estratégia descrita em [ARCHITECTURE.md](./ARCHITECTURE.md#estratégia-de-testes).
+
+- **Integração da API:** use `createTestApp()` (`apps/api/test/support/test-app.ts`). Ele sobe o `AppModule` real, configurado como no `main.ts`, sobre um PGlite em memória com as migrations aplicadas (`createTestDatabase()` em `test/support/test-database.ts`). Prepare os dados com `testApp.database.db` (Drizzle) e chame os endpoints com Supertest. Para endpoints privados, crie a sessão com o caso de uso `CreateSession` (`testApp.app.get(CreateSession)`) e envie `Authorization: Bearer <token>`.
+- **Mudou o schema?** Gere a migration (`npm run db:generate -w api`) antes de rodar os testes: o PGlite aplica só o que está em `apps/api/drizzle/`.
+- **E2E do APP:** simule a API com `page.route` no próprio teste, respondendo com o contrato do endpoint (status e corpo). Para uma página privada, grave o token antes de navegar com `page.addInitScript(() => localStorage.setItem("sessionToken", "<token>"))` e simule `GET /api/v1/auth/me`.
+
 ## Observabilidade (o11y)
 
 - Usamos **Grafana (stack LGTM)** para logs, métricas e traces.

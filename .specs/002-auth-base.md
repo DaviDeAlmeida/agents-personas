@@ -2,9 +2,9 @@
 
 | Campo         | Valor                   |
 | ------------- | ----------------------- |
-| Status        | Pronta                  |
+| Status        | Implementada            |
 | Criada em     | 2026-12-09              |
-| Atualizada em | 2026-12-09              |
+| Atualizada em | 2026-12-10              |
 | Módulos       | auth, shared (API); APP |
 
 ## Contexto
@@ -150,14 +150,14 @@ Não se aplica: esta spec não cria nem altera telas. Do lado do APP, entrega s�
 
 ## Critérios de aceite
 
-- [ ] CA01: Dado o PGlite com as migrations aplicadas, quando inspeciono o schema, então `users` e `sessions` existem com os campos, o `email` único, a FK com cascade e o índice único parcial de RN06 (Vitest).
-- [ ] CA02: Dado uma conta, quando chamo `CreateSession` duas vezes, então só existe uma sessão com `revoked_at` nulo, o primeiro token recebe 401 em `/api/v1/auth/me` e o segundo recebe 200 (Vitest + Supertest).
-- [ ] CA03: Dado uma sessão válida, quando faço `GET /api/v1/auth/me` com o token, então recebo 200 com `id`, `firstName`, `lastName` e `email`, sem `password_hash` nem dados de sessão (Vitest + Supertest).
-- [ ] CA04: Dado as situações sem header, header `Basic`, token desconhecido, sessão revogada e sessão com `expires_at` no passado, quando faço `GET /api/v1/auth/me`, então recebo 401 com `{ "statusCode": 401, "message": "Unauthorized" }` em todas (Vitest + Supertest).
-- [ ] CA05: Dado nenhum token, quando faço `GET /api/v1`, então recebo 200; e com um token inválido, também recebo 200 (Vitest + Supertest).
-- [ ] CA06: Dado uma sessão criada por `CreateSession`, quando leio a tabela `sessions`, então `token_hash` é o SHA-256 do token devolvido, o token em texto puro não está salvo e `expires_at` é `created_at` + 7 dias (Vitest).
-- [ ] CA07: Dado o cliente HTTP do APP, quando há `sessionToken` no localStorage, então a requisição leva `Authorization: Bearer <token>`; quando não há, não leva o header; e quando a resposta é 401, o `sessionToken` é removido (Vitest).
-- [ ] CA08: Dado o repositório com as mudanças, quando rodo os comandos de `.docs/QA.md` na raiz, então todos saem com código 0 sem a infra de pé.
+- [x] CA01: Dado o PGlite com as migrations aplicadas, quando inspeciono o schema, então `users` e `sessions` existem com os campos, o `email` único, a FK com cascade e o índice único parcial de RN06 (Vitest).
+- [x] CA02: Dado uma conta, quando chamo `CreateSession` duas vezes, então só existe uma sessão com `revoked_at` nulo, o primeiro token recebe 401 em `/api/v1/auth/me` e o segundo recebe 200 (Vitest + Supertest).
+- [x] CA03: Dado uma sessão válida, quando faço `GET /api/v1/auth/me` com o token, então recebo 200 com `id`, `firstName`, `lastName` e `email`, sem `password_hash` nem dados de sessão (Vitest + Supertest).
+- [x] CA04: Dado as situações sem header, header `Basic`, token desconhecido, sessão revogada e sessão com `expires_at` no passado, quando faço `GET /api/v1/auth/me`, então recebo 401 com `{ "statusCode": 401, "message": "Unauthorized" }` em todas (Vitest + Supertest).
+- [x] CA05: Dado nenhum token, quando faço `GET /api/v1`, então recebo 200; e com um token inválido, também recebo 200 (Vitest + Supertest).
+- [x] CA06: Dado uma sessão criada por `CreateSession`, quando leio a tabela `sessions`, então `token_hash` é o SHA-256 do token devolvido, o token em texto puro não está salvo e `expires_at` é `created_at` + 7 dias (Vitest).
+- [x] CA07: Dado o cliente HTTP do APP, quando há `sessionToken` no localStorage, então a requisição leva `Authorization: Bearer <token>`; quando não há, não leva o header; e quando a resposta é 401, o `sessionToken` é removido (Vitest).
+- [x] CA08: Dado o repositório com as mudanças, quando rodo os comandos de `.docs/QA.md` na raiz, então todos saem com código 0 sem a infra de pé.
 
 ## Questões em aberto
 

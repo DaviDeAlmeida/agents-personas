@@ -15,6 +15,7 @@
     "db:generate": "drizzle-kit generate"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
     "@nestjs/testing": "12.6.3",
     "@repo/eslint-config": "*",
     "@repo/typescript-config": "*",
