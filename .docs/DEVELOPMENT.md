@@ -78,6 +78,71 @@ Estratégia descrita em [ARCHITECTURE.md](./ARCHITECTURE.md#estratégia-de-teste
 - Usamos **Grafana (stack LGTM)** para logs, métricas e traces.
 - Desde o primeiro dia, todo fluxo novo deve ter logs estruturados integrados à observabilidade.
 
+## E-mail
+
+Provedores e variáveis em [ARCHITECTURE.md](./ARCHITECTURE.md#e-mail). Para enviar e-mail a partir de um módulo:
+
+1. Importe o `EmailModule` (`src/modules/shared/infrastructure/email/email.module.ts`) no módulo e injete o contrato `EmailService` (`src/modules/shared/domain/email-service.ts`) no caso de uso. Nunca importe o SDK do Mailtrap ou do Resend fora de `shared/infrastructure/email/`.
+2. Monte o conteúdo com `renderEmailLayout({ heading, paragraphs, action?, footer? })` (`shared/infrastructure/email/email-layout.ts`), que devolve `{ html, text }` com os valores já escapados. Passe os valores crus: não escape antes. Textos em en-US.
+3. Chame `send({ to, subject, html, text, template })`, com `template` em kebab-case (ex.: `account-confirmation`). O `send` nunca lança: devolve `{ ok: true, messageId }` ou `{ ok: false, error }`, e o caso de uso decide como seguir.
+
+```ts
+const { html, text } = renderEmailLayout({
+  heading: "Confirm your account",
+  paragraphs: [`Hi ${user.name}, confirm your email to start using Agents Personas.`],
+  action: { label: "Confirm account", url: confirmationUrl },
+});
+const result = await this.email.send({
+  to: user.email,
+  subject: "Confirm your account",
+  html,
+  text,
+  template: "account-confirmation",
+});
+```
+
+O `EmailService` já registra os logs `email.sent` e `email.failed` (só com o domínio do destinatário) e o span `email.send`; não logue o endereço, o corpo nem tokens no caso de uso.
+
+**Testes:** substitua o provedor pelo falso em memória, que guarda as mensagens para inspeção e não usa rede:
+
+```ts
+const email = new InMemoryEmailService(); // src/modules/shared/testing/
+Test.createTestingModule({ imports: [AppModule] })
+  .overrideProvider(EmailService)
+  .useValue(email);
+// ...
+expect(email.lastSentTo("ada@example.com")?.template).toBe("account-confirmation");
+email.failNextSend("Provider unavailable"); // simula falha do provedor
+```
+
+## Execução depois da resposta
+
+Para trabalho que não deve atrasar nem influenciar a resposta HTTP (ex.: emitir um token e enviar o e-mail sem revelar pelo tempo de resposta se a conta existe), injete o contrato `DeferredTasks` (`src/modules/shared/domain/deferred-tasks.ts`). O `DeferredTasksModule` é global (importado pelo `SharedModule`), então não precisa ser importado no módulo.
+
+```ts
+this.deferredTasks.schedule("send-password-reset-email", async () => {
+  await this.issuePasswordReset.execute(email);
+});
+return; // a resposta sai sem esperar a tarefa
+```
+
+- `schedule(name, task)` volta na hora e nunca lança. A tarefa começa depois que o handler devolveu e a resposta foi escrita.
+- Erro da tarefa (exceção ou rejeição) vira o log `deferred_task.failed` com `task` e `error` e não afeta a requisição nem o processo. Não coloque dados pessoais na mensagem de erro.
+- `settle()` espera todas as tarefas pendentes, inclusive as agendadas por outras tarefas. A API também espera as pendentes ao desligar.
+
+**Testes:** use `settle()` antes de verificar os efeitos da tarefa. Com a implementação real (`app.get(DeferredTasks)`), as tarefas rodam sozinhas; com `ManualDeferredTasks` (`src/modules/shared/testing/`), só rodam quando o teste chama `settle()`, o que permite verificar a resposta antes de qualquer efeito:
+
+```ts
+const deferredTasks = new ManualDeferredTasks();
+Test.createTestingModule({ imports: [AppModule] })
+  .overrideProvider(DeferredTasks)
+  .useValue(deferredTasks);
+// ... requisição, asserções sobre a resposta
+expect(deferredTasks.pendingCount).toBe(1);
+await deferredTasks.settle();
+// ... asserções sobre o e-mail enviado; falhas ficam em deferredTasks.failures
+```
+
 ## Acessibilidade (a11y)
 
 - Todos os componentes e telas devem ser acessíveis: HTML semântico, navegação por teclado, foco visível, labels e contraste adequado.

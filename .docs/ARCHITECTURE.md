@@ -57,6 +57,27 @@ Bibliotecas de feature (date-fns, TanStack Table e TanStack Charts) são instala
 - **Vitest**: testes unitários e de integração. Usa o SWC (`unplugin-swc`) para gerar os metadados de decorators nos testes.
 - **Supertest**: testes das rotas HTTP da API.
 - **OpenTelemetry + pino**: traces, métricas e logs estruturados enviados por OTLP (ver [DEVELOPMENT.md](./DEVELOPMENT.md)).
+- **E-mail transacional**: contrato `EmailService` (`src/modules/shared/domain/email-service.ts`), exportado pelo `EmailModule` (ver [E-mail](#e-mail)).
+
+## E-mail
+
+Os módulos enviam e-mail só pelo contrato `EmailService`; o provedor ativo é um detalhe da infraestrutura (`src/modules/shared/infrastructure/email/`).
+
+| Ambiente                                    | Provedor                     | SDK        | Destino                                                  |
+| ------------------------------------------- | ---------------------------- | ---------- | -------------------------------------------------------- |
+| `NODE_ENV=production`                       | **Resend**                   | `resend`   | Destinatário real                                        |
+| Qualquer outro valor (dev, test, sem valor) | **Mailtrap** em modo sandbox | `mailtrap` | Sandbox do Mailtrap; nenhum e-mail chega a pessoas reais |
+
+A API valida as variáveis do provedor ativo ao iniciar e não sobe se faltar alguma; o erro cita o nome da variável.
+
+| Variável              | Obrigatória quando        | Conteúdo                                                         |
+| --------------------- | ------------------------- | ---------------------------------------------------------------- |
+| `EMAIL_FROM`          | Sempre                    | Remetente, ex.: `Agents Personas <no-reply@agents-personas.dev>` |
+| `MAILTRAP_API_TOKEN`  | `NODE_ENV` ≠ `production` | Token da API do Mailtrap (não versionado)                        |
+| `MAILTRAP_SANDBOX_ID` | `NODE_ENV` ≠ `production` | Id numérico do sandbox do Mailtrap                               |
+| `RESEND_API_KEY`      | `NODE_ENV` = `production` | Chave do Resend (não versionada)                                 |
+
+Os testes automatizados não usam credenciais: o `vitest.config.ts` da API define valores fictícios e os testes que enviam e-mail usam o `InMemoryEmailService` (ver [DEVELOPMENT.md](./DEVELOPMENT.md#e-mail)). A configuração de domínio no Resend é tarefa de infra.
 
 ## Infra
 
