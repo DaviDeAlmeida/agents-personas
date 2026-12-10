@@ -60,7 +60,7 @@ test.describe("/auth/sign-in", () => {
 
     await fillAndSubmit(page, "ada@example.com", "Analytical1!");
 
-    await expect(page.getByRole("alert")).toHaveText(CONFIRM_NOTICE);
+    await expect(page.getByRole("alert")).toContainText(CONFIRM_NOTICE);
   });
 
   test("shows the general error on a server error, keeping the email (FA09)", async ({ page }) => {

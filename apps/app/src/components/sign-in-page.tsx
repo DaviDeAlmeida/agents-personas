@@ -4,7 +4,7 @@ import { Button } from "@repo/ui/components/button";
 import { CardContent, CardHeader } from "@repo/ui/components/card";
 import { FieldGroup } from "@repo/ui/components/field";
 import { useEffect, useRef } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { useDocumentTitle } from "../hooks/use-document-title";
 import { useSignIn } from "../hooks/use-sign-in";
@@ -57,6 +57,7 @@ export function SignInPage() {
     handleSubmit,
     setError,
     resetField,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<SignInFormInput, unknown, SignInFormOutput>({
     resolver: zodResolver(signInSchema),
@@ -87,6 +88,8 @@ export function SignInPage() {
     }
   };
 
+  // The current value, for the "Resend confirmation email" link (010-resend-confirmation, RN06).
+  const typedEmail = useWatch({ control, name: "email" });
   const serverError = errors.root?.server;
   const serverErrorKind = serverError?.type as SignInErrorKind | undefined;
 
@@ -121,7 +124,9 @@ export function SignInPage() {
               error={errors.password?.message}
               {...register("password")}
             />
-            {serverErrorKind === "unconfirmed" ? <EmailNotConfirmedAlert ref={alertRef} /> : null}
+            {serverErrorKind === "unconfirmed" ? (
+              <EmailNotConfirmedAlert ref={alertRef} email={typedEmail} />
+            ) : null}
             {serverErrorKind && serverErrorKind !== "unconfirmed" ? (
               <Alert ref={alertRef} tabIndex={-1} variant="destructive" className="outline-none">
                 <AlertDescription className="text-destructive">

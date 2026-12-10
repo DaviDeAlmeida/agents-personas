@@ -89,6 +89,22 @@ describe("/auth/confirm-account", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("links the invalid link state to /auth/resend-confirmation, before Create an account (010 CA06)", async () => {
+    const { router } = renderAt("/auth/confirm-account");
+    await heading("This link is invalid or has expired.");
+
+    const links = screen.getAllByRole("link").map((link) => link.textContent);
+    expect(links).toContain("Request a new link");
+    expect(links.indexOf("Request a new link")).toBeLessThan(links.indexOf("Create an account"));
+
+    fireEvent.click(screen.getByRole("link", { name: "Request a new link" }));
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Resend confirmation email" }),
+    ).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/auth/resend-confirmation");
+  });
+
   it.each([
     ["a server error", () => Promise.resolve(jsonResponse(500, { statusCode: 500 }))],
     ["a network error", () => Promise.reject(new TypeError("Failed to fetch"))],

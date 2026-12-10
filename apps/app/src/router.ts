@@ -19,4 +19,10 @@ declare module "@tanstack/react-router" {
   interface Register {
     router: AppRouter;
   }
+
+  /** Navigation state: data passed between pages without putting it in the URL. */
+  interface HistoryState {
+    /** Email typed on /auth/sign-in, prefilled on /auth/resend-confirmation (010, RN06). */
+    resendConfirmationEmail?: string;
+  }
 }

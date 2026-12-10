@@ -14,6 +14,7 @@ import { Route as AppRouteRouteImport } from './routes/app/route'
 import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AuthConfirmAccountRouteImport } from './routes/auth/confirm-account'
+import { Route as AuthResendConfirmationRouteImport } from './routes/auth/resend-confirmation'
 import { Route as AuthSignInRouteImport } from './routes/auth/sign-in'
 import { Route as AuthSignUpRouteImport } from './routes/auth/sign-up'
 
@@ -42,6 +43,11 @@ const AuthConfirmAccountRoute = AuthConfirmAccountRouteImport.update({
   path: '/confirm-account',
   getParentRoute: () => AuthRouteRoute,
 } as any)
+const AuthResendConfirmationRoute = AuthResendConfirmationRouteImport.update({
+  id: '/resend-confirmation',
+  path: '/resend-confirmation',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
 const AuthSignInRoute = AuthSignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteRouteWithChildren
   '/auth': typeof AuthRouteRouteWithChildren
   '/auth/confirm-account': typeof AuthConfirmAccountRoute
+  '/auth/resend-confirmation': typeof AuthResendConfirmationRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
   '/app/': typeof AppIndexRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteRouteWithChildren
   '/auth/confirm-account': typeof AuthConfirmAccountRoute
+  '/auth/resend-confirmation': typeof AuthResendConfirmationRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
   '/app': typeof AppIndexRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/app': typeof AppRouteRouteWithChildren
   '/auth': typeof AuthRouteRouteWithChildren
   '/auth/confirm-account': typeof AuthConfirmAccountRoute
+  '/auth/resend-confirmation': typeof AuthResendConfirmationRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
   '/app/': typeof AppIndexRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/auth/confirm-account'
+    | '/auth/resend-confirmation'
     | '/auth/sign-in'
     | '/auth/sign-up'
     | '/app/'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/auth/confirm-account'
+    | '/auth/resend-confirmation'
     | '/auth/sign-in'
     | '/auth/sign-up'
     | '/app'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/auth/confirm-account'
+    | '/auth/resend-confirmation'
     | '/auth/sign-in'
     | '/auth/sign-up'
     | '/app/'
@@ -152,6 +164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthConfirmAccountRouteImport
       parentRoute: typeof AuthRouteRoute
     }
+    '/auth/resend-confirmation': {
+      id: '/auth/resend-confirmation'
+      path: '/resend-confirmation'
+      fullPath: '/auth/resend-confirmation'
+      preLoaderRoute: typeof AuthResendConfirmationRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
     '/auth/sign-in': {
       id: '/auth/sign-in'
       path: '/sign-in'
@@ -183,12 +202,14 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 
 interface AuthRouteRouteChildren {
   AuthConfirmAccountRoute: typeof AuthConfirmAccountRoute
+  AuthResendConfirmationRoute: typeof AuthResendConfirmationRoute
   AuthSignInRoute: typeof AuthSignInRoute
   AuthSignUpRoute: typeof AuthSignUpRoute
 }
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthConfirmAccountRoute: AuthConfirmAccountRoute,
+  AuthResendConfirmationRoute: AuthResendConfirmationRoute,
   AuthSignInRoute: AuthSignInRoute,
   AuthSignUpRoute: AuthSignUpRoute,
 }

@@ -109,7 +109,8 @@ function InvalidLink({ headingRef }: StateProps) {
           This link is invalid or has expired.
         </h1>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col items-start gap-3">
+        <TextLink to="/auth/resend-confirmation">Request a new link</TextLink>
         <TextLink to="/auth/sign-up">Create an account</TextLink>
       </CardContent>
     </>
