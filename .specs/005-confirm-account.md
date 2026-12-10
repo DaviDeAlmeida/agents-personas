@@ -2,9 +2,9 @@
 
 | Campo         | Valor           |
 | ------------- | --------------- |
-| Status        | Pronta          |
+| Status        | Implementada    |
 | Criada em     | 2026-12-09      |
-| Atualizada em | 2026-12-09      |
+| Atualizada em | 2026-12-10      |
 | Módulos       | auth (API); APP |
 
 ## Contexto
@@ -128,14 +128,14 @@ Seguir `.docs/DESIGN.md` e `.docs/DESIGN_SYSTEM.md`, dentro do layout público d
 
 ## Critérios de aceite
 
-- [ ] CA01: Dado uma conta não confirmada com token válido, quando faço `POST /api/v1/auth/confirm-account` com o token, então recebo 200 com `sessionToken` e `user`, `email_confirmed_at` foi preenchido, o token tem `used_at` e o `sessionToken` autentica em `GET /api/v1/auth/me` (Vitest + Supertest + PGlite).
-- [ ] CA02: Dado o mesmo token já usado, quando repito a chamada, então recebo 400 com "Invalid or expired link" (Vitest + Supertest + PGlite).
-- [ ] CA03: Dado um token com `expires_at` no passado, um token desconhecido e um token de `password_reset`, quando chamo o endpoint com cada um, então recebo 400 com "Invalid or expired link" e a conta continua não confirmada (Vitest + Supertest + PGlite).
-- [ ] CA04: Dado a conta com uma sessão aberta, quando confirmo, então a sessão anterior recebe 401 e só a nova autentica (Vitest + Supertest + PGlite).
-- [ ] CA05: Dado a confirmação bem-sucedida, quando inspeciono o `EmailService` falso, então nenhum e-mail foi enviado (Vitest).
-- [ ] CA06: Dado a API simulada respondendo 200, quando abro `/auth/confirm-account?token=abc`, então uma única chamada é feita, `sessionToken` fica no localStorage e a URL vira `/app` sem o link de confirmação no histórico (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA07: Dado a API simulada respondendo 400, ou a URL sem `token`, quando abro a página, então vejo "This link is invalid or has expired." e o link "Create an account"; e com a API respondendo 500, vejo "Try again", que repete a chamada (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro a página em cada estado, então não há rolagem horizontal; e os comandos de `.docs/QA.md` passam (Playwright).
+- [x] CA01: Dado uma conta não confirmada com token válido, quando faço `POST /api/v1/auth/confirm-account` com o token, então recebo 200 com `sessionToken` e `user`, `email_confirmed_at` foi preenchido, o token tem `used_at` e o `sessionToken` autentica em `GET /api/v1/auth/me` (Vitest + Supertest + PGlite).
+- [x] CA02: Dado o mesmo token já usado, quando repito a chamada, então recebo 400 com "Invalid or expired link" (Vitest + Supertest + PGlite).
+- [x] CA03: Dado um token com `expires_at` no passado, um token desconhecido e um token de `password_reset`, quando chamo o endpoint com cada um, então recebo 400 com "Invalid or expired link" e a conta continua não confirmada (Vitest + Supertest + PGlite).
+- [x] CA04: Dado a conta com uma sessão aberta, quando confirmo, então a sessão anterior recebe 401 e só a nova autentica (Vitest + Supertest + PGlite).
+- [x] CA05: Dado a confirmação bem-sucedida, quando inspeciono o `EmailService` falso, então nenhum e-mail foi enviado (Vitest).
+- [x] CA06: Dado a API simulada respondendo 200, quando abro `/auth/confirm-account?token=abc`, então uma única chamada é feita, `sessionToken` fica no localStorage e a URL vira `/app` sem o link de confirmação no histórico (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA07: Dado a API simulada respondendo 400, ou a URL sem `token`, quando abro a página, então vejo "This link is invalid or has expired." e o link "Create an account"; e com a API respondendo 500, vejo "Try again", que repete a chamada (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro a página em cada estado, então não há rolagem horizontal; e os comandos de `.docs/QA.md` passam (Playwright).
 
 ## Questões em aberto
 
