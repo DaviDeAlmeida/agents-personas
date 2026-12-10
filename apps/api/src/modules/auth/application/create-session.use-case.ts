@@ -25,13 +25,16 @@ export class CreateSession {
     const createdAt = new Date();
     const expiresAt = new Date(createdAt.getTime() + SESSION_TTL_MS);
 
-    const { id } = await this.sessions.replaceOpenSession({
+    const { id, revokedSessionIds } = await this.sessions.replaceOpenSession({
       userId,
       tokenHash: hashSessionToken(token),
       createdAt,
       expiresAt,
     });
 
+    for (const revokedId of revokedSessionIds) {
+      this.logger.log({ msg: "session.revoked", userId, sessionId: revokedId });
+    }
     this.logger.log({ msg: "session.created", userId, sessionId: id });
     return { token, sessionId: id, expiresAt };
   }

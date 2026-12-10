@@ -71,7 +71,8 @@ Estratégia descrita em [ARCHITECTURE.md](./ARCHITECTURE.md#estratégia-de-teste
 
 - **Integração da API:** use `createTestApp()` (`apps/api/test/support/test-app.ts`). Ele sobe o `AppModule` real, configurado como no `main.ts`, sobre um PGlite em memória com as migrations aplicadas (`createTestDatabase()` em `test/support/test-database.ts`). Prepare os dados com `testApp.database.db` (Drizzle) e chame os endpoints com Supertest. O `EmailService` já vem trocado pelo `InMemoryEmailService`, exposto em `testApp.email`. Para endpoints privados, crie a sessão com o caso de uso `CreateSession` (`testApp.app.get(CreateSession)`) e envie `Authorization: Bearer <token>`.
 - **Mudou o schema?** Gere a migration (`npm run db:generate -w api`) antes de rodar os testes: o PGlite aplica só o que está em `apps/api/drizzle/`.
-- **E2E do APP:** simule a API com `page.route` no próprio teste, respondendo com o contrato do endpoint (status e corpo). Para uma página privada, grave o token antes de navegar com `page.addInitScript(() => localStorage.setItem("sessionToken", "<token>"))` e simule `GET /api/v1/auth/me`.
+- **E2E do APP:** simule a API com `page.route` no próprio teste, respondendo com o contrato do endpoint (status e corpo). Toda página de `/app/*` exige sessão: antes de navegar, chame `mockSignedIn(page)` (`apps/app/e2e/support/session.ts`), que grava o token com `page.addInitScript` e responde `GET /api/v1/auth/me` com 200.
+- **Testes do APP (Testing Library):** renderize o APP inteiro com `renderApp(path, { strict? })` (`apps/app/src/test/render-app.tsx`), que cria o `QueryClient` sem retries, o router com memory history e devolve `{ router, queryClient, history }`. Simule a API com `vi.stubGlobal("fetch", ...)` e `jsonResponse(status, body)`. Para `/app/*`, grave um token com `setSessionToken` e responda `/auth/me`.
 
 ## Observabilidade (o11y)
 
@@ -171,7 +172,7 @@ As regras de nome (RN01), e-mail (RN02) e senha (RN04) de `004-sign-up` existem 
 | Política de senha                                          | `src/modules/auth/domain/password-policy.ts` (`passwordPolicyError`)            | `src/lib/password-policy.ts` (com `PASSWORD_HINT`) |
 | Campos Zod (`nameField`, `emailField`, `newPasswordField`) | `src/modules/auth/interface/http/auth-request-fields.ts`                        | `src/lib/auth-fields.ts`                           |
 
-Monte o schema de cada endpoint ou formulário com esses campos, ex.: `z.object({ email: emailField(), password: newPasswordField() })`. Mudou uma regra? Mude nos dois apps.
+Monte o schema de cada endpoint ou formulário com esses campos, ex.: `z.object({ email: emailField(), password: newPasswordField() })`. Senha de conta existente (sign-in) usa `currentPasswordField()`: só presença ("Password is required.") e até 72 bytes, sem a política de força. Mudou uma regra? Mude nos dois apps.
 
 ### APP: formulários
 
@@ -191,6 +192,12 @@ A rota de layout `src/routes/auth/route.tsx` usa o `AuthLayout` (`src/components
 - **API, link inválido:** todo token de uso único recusado (desconhecido, usado, expirado ou de outra finalidade) responde com `InvalidLinkException` (`auth/interface/http/invalid-link.exception.ts`): 400 `{ "statusCode": 400, "message": "Invalid or expired link" }`, sem o motivo. O motivo (`unknown`, `used`, `expired`) vem de `userTokenRejection` (`auth/domain/user-token.ts`) e só vai para o log.
 - **API, consumo do token:** o token é consumido por um `UPDATE` condicional (`used_at IS NULL AND expires_at > now`) na mesma transação do efeito (ex.: `UserTokenRepository.consumeEmailConfirmation`), para que duas requisições simultâneas nunca usem o mesmo link.
 - **APP, iniciar a sessão:** `useStartSession()` (`src/hooks/use-start-session.ts`) recebe o `SessionResponse`, grava o `sessionToken` (substituindo o anterior), põe o `user` no cache `["auth","me"]` e navega para `/app` com `replace: true`.
+- **API, senha:** compare com `PasswordHasher.verify(password, hash | null)`. Sem conta, passe `null`: a implementação compara com um hash bcrypt fixo de custo 12 e devolve `false`, para o tempo de resposta não revelar contas. `CreateSession` registra `session.revoked` para a sessão substituída.
+- **APP, contexto do router:** `createAppRouter({ queryClient, history? })` põe o `QueryClient` no contexto das rotas (`RouterContext`, `src/lib/route-guards.ts`), e `App` recebe `router` e `queryClient`.
+- **APP, área privada (`/app/*`):** o `beforeLoad` de `src/routes/app/route.tsx` é `requireSession` (`src/lib/route-guards.ts`). Sem token, vai para `/auth/sign-in` sem chamar a API; com o cache `["auth","me"]` preenchido, passa sem chamar a API; senão chama `/auth/me` e, em 401, vai para `/auth/sign-in` (com `replace`). Enquanto verifica, mostra `SessionCheckPending`; em rede ou 5xx, `SessionCheckError` com "Try again" (`src/components/session-check.tsx`). Rotas novas em `src/routes/app/` já ficam protegidas.
+- **APP, 401 dentro de `/app/*`:** o `api-client` remove o token e avisa os ouvintes de `onUnauthorized(listener)`. O `AppLayout` usa `useLeaveOnUnauthorized()`, que limpa o cache `["auth","me"]` e leva a `/auth/sign-in`. Para encerrar a sessão de propósito (sign-out), faça o mesmo: limpe o token e o cache e navegue.
+- **APP, página pública que quem tem sessão não vê:** use `beforeLoad: redirectIfSignedIn` (`src/lib/route-guards.ts`) na rota da página, ex.: `createFileRoute("/auth/forgot-password")({ beforeLoad: redirectIfSignedIn, component: ... })`. Com sessão válida, leva a `/app` com `replace`; sem token, com 401 ou com erro, abre a página. Não fica no layout de `/auth/*`, porque `/auth/confirm-account` funciona com sessão. Hoje é usado em `/auth/sign-in` e `/auth/sign-up`.
+- **APP, links de texto:** `TextLink` (`src/components/text-link.tsx`) é o `Link` do router com o estilo dos links das páginas públicas.
 - **APP, página que chama a API ao abrir:** dispare a mutation num `useEffect` protegido por um `useRef`, para uma única chamada por carregamento mesmo com o `StrictMode` (ex.: `src/components/confirm-account-page.tsx`).
 
 ## Acessibilidade (a11y)

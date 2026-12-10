@@ -1,12 +1,12 @@
 import "@repo/ui/globals.css";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app";
 import { createAppRouter } from "./router";
 
 const queryClient = new QueryClient();
-const router = createAppRouter();
+const router = createAppRouter({ queryClient });
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
@@ -15,8 +15,6 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <App router={router} />
-    </QueryClientProvider>
+    <App router={router} queryClient={queryClient} />
   </StrictMode>,
 );

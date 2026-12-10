@@ -12,6 +12,7 @@ import { emailField, nameField, newPasswordField } from "../lib/auth-fields";
 import { PASSWORD_HINT } from "../lib/password-policy";
 import { getValidationErrors } from "../lib/validation-error";
 import { FormTextField } from "./form-text-field";
+import { TextLink } from "./text-link";
 
 const signUpSchema = z.object({
   firstName: nameField("First name"),
@@ -74,7 +75,7 @@ function SignUpForm({ onSignedUp }: { onSignedUp: (email: string) => void }) {
       <CardHeader>
         <h1 className="text-2xl font-semibold tracking-tight text-balance">Create your account</h1>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col gap-6">
         <form noValidate onSubmit={(event) => void handleSubmit(onSubmit)(event)}>
           <FieldGroup>
             <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
@@ -129,6 +130,9 @@ function SignUpForm({ onSignedUp }: { onSignedUp: (email: string) => void }) {
             </Button>
           </FieldGroup>
         </form>
+        <p className="text-center text-sm text-muted-foreground">
+          <span>Already have an account?</span> <TextLink to="/auth/sign-in">Sign in</TextLink>
+        </p>
       </CardContent>
     </>
   );

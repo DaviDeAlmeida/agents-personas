@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { emailField, nameField, newPasswordField } from "./auth-fields";
+import { currentPasswordField, emailField, nameField, newPasswordField } from "./auth-fields";
 
 function messagesOf(schema: z.ZodType, value: unknown): string[] {
   const result = schema.safeParse(value);
@@ -59,6 +59,23 @@ describe("auth form fields", () => {
       expect(messagesOf(password, "abcdefgh")).toEqual([
         "Password must include an uppercase letter, a number and a symbol.",
       ]);
+    });
+  });
+
+  describe("currentPasswordField (006-sign-in, RN01)", () => {
+    const password = currentPasswordField();
+
+    it("keeps the password as typed and accepts a weak one", () => {
+      expect(password.parse(" a ")).toBe(" a ");
+    });
+
+    it("requires a value", () => {
+      expect(messagesOf(password, "")).toEqual(["Password is required."]);
+    });
+
+    it("rejects more than 72 bytes", () => {
+      expect(messagesOf(password, "é".repeat(37))).toEqual(["Password must be 72 bytes or fewer."]);
+      expect(messagesOf(password, "é".repeat(36))).toEqual([]);
     });
   });
 });

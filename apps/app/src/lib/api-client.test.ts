@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ApiError, apiFetch } from "./api-client";
+import { ApiError, apiFetch, onUnauthorized } from "./api-client";
 import { getSessionToken, setSessionToken } from "./session-token";
 
 function jsonResponse(status: number, body: unknown): Response {
@@ -76,6 +76,23 @@ describe("apiFetch", () => {
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({ status: 401, body: unauthorized });
     expect(getSessionToken()).toBeNull();
+  });
+
+  it("tells the onUnauthorized listeners after removing the token, until they unsubscribe", async () => {
+    setSessionToken("revoked-token");
+    fetchMock.mockImplementation(() =>
+      Promise.resolve(jsonResponse(401, { statusCode: 401, message: "Unauthorized" })),
+    );
+    const tokenWhenCalled: (string | null)[] = [];
+    const unsubscribe = onUnauthorized(() => {
+      tokenWhenCalled.push(getSessionToken());
+    });
+
+    await apiFetch("/auth/me").catch(() => undefined);
+    unsubscribe();
+    await apiFetch("/auth/me").catch(() => undefined);
+
+    expect(tokenWhenCalled).toEqual([null]);
   });
 
   it("keeps the session token on other errors and rejects with the status and body", async () => {

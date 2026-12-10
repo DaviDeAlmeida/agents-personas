@@ -13,6 +13,7 @@ export const PASSWORD_MIN_CHARACTERS = 8;
 export const PASSWORD_MAX_BYTES = 72;
 
 export const PASSWORD_MESSAGES = {
+  required: "Password is required.",
   tooShort: "Password must be at least 8 characters.",
   tooLong: "Password must be 72 bytes or fewer.",
   weak: "Password must include an uppercase letter, a number and a symbol.",

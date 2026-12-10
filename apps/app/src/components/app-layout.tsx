@@ -1,9 +1,16 @@
 import { Outlet } from "@tanstack/react-router";
+import { useLeaveOnUnauthorized } from "../hooks/use-leave-on-unauthorized";
 
 const MAIN_CONTENT_ID = "main-content";
 
-/** Layout of the private area (/app/*): header with the product name and the main content. */
+/**
+ * Layout of the private area (/app/*): header with the product name and the main content. The
+ * route only renders it with a valid session (`requireSession`), and it leaves for /auth/sign-in
+ * when a request answers 401 (`useLeaveOnUnauthorized`).
+ */
 export function AppLayout() {
+  useLeaveOnUnauthorized();
+
   return (
     <div className="flex min-h-dvh flex-col">
       <a
