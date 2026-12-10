@@ -69,7 +69,7 @@ Toda mudança termina com testes que cobrem os comportamentos alterados:
 
 Estratégia descrita em [ARCHITECTURE.md](./ARCHITECTURE.md#estratégia-de-testes).
 
-- **Integração da API:** use `createTestApp()` (`apps/api/test/support/test-app.ts`). Ele sobe o `AppModule` real, configurado como no `main.ts`, sobre um PGlite em memória com as migrations aplicadas (`createTestDatabase()` em `test/support/test-database.ts`). Prepare os dados com `testApp.database.db` (Drizzle) e chame os endpoints com Supertest. Para endpoints privados, crie a sessão com o caso de uso `CreateSession` (`testApp.app.get(CreateSession)`) e envie `Authorization: Bearer <token>`.
+- **Integração da API:** use `createTestApp()` (`apps/api/test/support/test-app.ts`). Ele sobe o `AppModule` real, configurado como no `main.ts`, sobre um PGlite em memória com as migrations aplicadas (`createTestDatabase()` em `test/support/test-database.ts`). Prepare os dados com `testApp.database.db` (Drizzle) e chame os endpoints com Supertest. O `EmailService` já vem trocado pelo `InMemoryEmailService`, exposto em `testApp.email`. Para endpoints privados, crie a sessão com o caso de uso `CreateSession` (`testApp.app.get(CreateSession)`) e envie `Authorization: Bearer <token>`.
 - **Mudou o schema?** Gere a migration (`npm run db:generate -w api`) antes de rodar os testes: o PGlite aplica só o que está em `apps/api/drizzle/`.
 - **E2E do APP:** simule a API com `page.route` no próprio teste, respondendo com o contrato do endpoint (status e corpo). Para uma página privada, grave o token antes de navegar com `page.addInitScript(() => localStorage.setItem("sessionToken", "<token>"))` e simule `GET /api/v1/auth/me`.
 
@@ -142,6 +142,48 @@ expect(deferredTasks.pendingCount).toBe(1);
 await deferredTasks.settle();
 // ... asserções sobre o e-mail enviado; falhas ficam em deferredTasks.failures
 ```
+
+## Formulários e validação
+
+### API: erro de validação padrão
+
+Todo body inválido responde 400 neste formato, com o primeiro erro de cada campo, na ordem do schema:
+
+```json
+{
+  "statusCode": 400,
+  "message": "Validation failed",
+  "errors": [{ "field": "email", "message": "Enter a valid email address." }]
+}
+```
+
+- Valide o body com um schema Zod e o `ZodValidationPipe` (`src/modules/shared/interface/http/zod-validation.pipe.ts`): `@Body(new ZodValidationPipe(schema)) body: z.output<typeof schema>`. O controller recebe o valor já transformado (ex.: e-mail normalizado).
+- Para uma regra que o schema não cobre, lance `ValidationFailedException([{ field, message }])` (`shared/interface/http/validation-failed.exception.ts`).
+- Mensagens em en-US, escritas para pessoas.
+
+### Campos de autenticação
+
+As regras de nome (RN01), e-mail (RN02) e senha (RN04) de `004-sign-up` existem uma vez em cada app, com as mesmas mensagens:
+
+| Regra                                                      | API                                                                             | APP                                                |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Nome e e-mail                                              | `src/modules/auth/domain/account-rules.ts` (`normalizeEmail`, `emailError` ...) | `src/lib/auth-fields.ts`                           |
+| Política de senha                                          | `src/modules/auth/domain/password-policy.ts` (`passwordPolicyError`)            | `src/lib/password-policy.ts` (com `PASSWORD_HINT`) |
+| Campos Zod (`nameField`, `emailField`, `newPasswordField`) | `src/modules/auth/interface/http/auth-request-fields.ts`                        | `src/lib/auth-fields.ts`                           |
+
+Monte o schema de cada endpoint ou formulário com esses campos, ex.: `z.object({ email: emailField(), password: newPasswordField() })`. Mudou uma regra? Mude nos dois apps.
+
+### APP: formulários
+
+- React Hook Form com `zodResolver(schema)` e `useForm<z.input<typeof schema>, unknown, z.output<typeof schema>>`. O React Hook Form já foca o primeiro campo inválido no envio.
+- Cada campo de texto usa o `FormTextField` (`src/components/form-text-field.tsx`): label visível, texto de ajuda e erro abaixo do campo, ligados por `aria-describedby`, e `aria-invalid`. Espalhe o `register(name)` nele.
+- Erro 400 da API: `getValidationErrors(error)` (`src/lib/validation-error.ts`) devolve os `{ field, message }`; mostre-os com `setError(field, { type: "server", message }, { shouldFocus: index === 0 })`.
+- Rede ou 5xx: `setError("root.server", ...)` e um `Alert` do shadcn (`role="alert"`) acima do botão, mantendo os dados digitados. Texto: "Something went wrong. Please try again."
+- Carregando: botão desabilitado, com `aria-busy` e o texto da ação no gerúndio terminado em `…`.
+
+### APP: páginas públicas de `/auth/*`
+
+A rota de layout `src/routes/auth/route.tsx` usa o `AuthLayout` (`src/components/auth-layout.tsx`): o nome "Agents Personas" acima de um `Card` centralizado de até 400 px, dentro de `<main>`. Uma página nova em `/auth/<nome>` é só um arquivo em `src/routes/auth/` cujo componente renderiza o conteúdo do card (`CardHeader` com o `h1`, `CardContent` com o formulário). O título do documento vem de `useDocumentTitle("<título>")` (`src/hooks/use-document-title.ts`), que gera `"<título> · Agents Personas"`.
 
 ## Acessibilidade (a11y)
 

@@ -6,6 +6,7 @@ import { sql } from "drizzle-orm";
 import {
   char,
   index,
+  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -51,4 +52,30 @@ export const sessions = pgTable(
       .on(table.userId)
       .where(sql`${table.revokedAt} IS NULL`),
   ],
+);
+
+/** Purpose of a single-use token (ADR 0001, rule 7). */
+export const userTokenPurpose = pgEnum("user_token_purpose", [
+  "email_confirmation",
+  "password_reset",
+]);
+
+/**
+ * Single-use tokens sent by email (account confirmation, password reset). Only the SHA-256 hash
+ * of the token is stored. Issuing a token deletes the unused ones of the same account and purpose.
+ */
+export const userTokens = pgTable(
+  "user_tokens",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    purpose: userTokenPurpose("purpose").notNull(),
+    tokenHash: char("token_hash", { length: 64 }).notNull().unique(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("user_tokens_user_id_idx").on(table.userId)],
 );

@@ -2,9 +2,9 @@
 
 | Campo         | Valor           |
 | ------------- | --------------- |
-| Status        | Pronta          |
+| Status        | Implementada    |
 | Criada em     | 2026-12-09      |
-| Atualizada em | 2026-12-09      |
+| Atualizada em | 2026-12-10      |
 | Módulos       | auth (API); APP |
 
 ## Contexto
@@ -170,14 +170,14 @@ Integração: `EmailService` de `003-email-service` (templates `account-confirma
 
 ## Critérios de aceite
 
-- [ ] CA01: Dado um e-mail novo, quando faço `POST /api/v1/auth/sign-up` com dados válidos, então recebo 202 com a mensagem neutra, a conta existe com e-mail normalizado, `email_confirmed_at` nulo e `password_hash` bcrypt de custo 12, e o `EmailService` falso recebeu `account-confirmation` para o e-mail (Vitest + Supertest + PGlite).
-- [ ] CA02: Dado o e-mail `account-confirmation` enviado, quando leio o link, então ele é `APP_URL/auth/confirm-account?token=<token>` e `user_tokens` tem só o SHA-256 desse token, com `purpose = email_confirmation` e `expires_at` = criação + 24 h (Vitest + PGlite).
-- [ ] CA03: Dado uma conta confirmada, quando faço sign-up com o mesmo e-mail, então recebo a mesma resposta 202, a conta não muda e o `EmailService` falso recebeu `sign-up-attempt` (Vitest + Supertest + PGlite).
-- [ ] CA04: Dado uma conta não confirmada com um token emitido, quando faço sign-up com o mesmo e-mail, então recebo 202, nome e senha não mudam, o token anterior foi apagado e um novo `account-confirmation` foi enviado (Vitest + Supertest + PGlite).
-- [ ] CA05: Dado bodies inválidos (cada linha de validação da tabela de casos de borda), quando faço o `POST`, então recebo 400 no formato de RN10 com o campo e a mensagem correspondentes (Vitest + Supertest).
-- [ ] CA06: Dado o `EmailService` falhando, quando faço sign-up com e-mail novo, então recebo 202 e a conta foi criada (Vitest + Supertest + PGlite).
-- [ ] CA07: Dado a página `/auth/sign-up`, quando envio o formulário vazio ou com senha fraca, então vejo as mensagens de erro nos campos e nenhuma requisição é feita; e quando envio dados válidos com a API simulada respondendo 202, então vejo "Check your email" com o e-mail informado (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/auth/sign-up`, então não há rolagem horizontal e o formulário é operável só pelo teclado; e os comandos de `.docs/QA.md` passam (Playwright).
+- [x] CA01: Dado um e-mail novo, quando faço `POST /api/v1/auth/sign-up` com dados válidos, então recebo 202 com a mensagem neutra, a conta existe com e-mail normalizado, `email_confirmed_at` nulo e `password_hash` bcrypt de custo 12, e o `EmailService` falso recebeu `account-confirmation` para o e-mail (Vitest + Supertest + PGlite).
+- [x] CA02: Dado o e-mail `account-confirmation` enviado, quando leio o link, então ele é `APP_URL/auth/confirm-account?token=<token>` e `user_tokens` tem só o SHA-256 desse token, com `purpose = email_confirmation` e `expires_at` = criação + 24 h (Vitest + PGlite).
+- [x] CA03: Dado uma conta confirmada, quando faço sign-up com o mesmo e-mail, então recebo a mesma resposta 202, a conta não muda e o `EmailService` falso recebeu `sign-up-attempt` (Vitest + Supertest + PGlite).
+- [x] CA04: Dado uma conta não confirmada com um token emitido, quando faço sign-up com o mesmo e-mail, então recebo 202, nome e senha não mudam, o token anterior foi apagado e um novo `account-confirmation` foi enviado (Vitest + Supertest + PGlite).
+- [x] CA05: Dado bodies inválidos (cada linha de validação da tabela de casos de borda), quando faço o `POST`, então recebo 400 no formato de RN10 com o campo e a mensagem correspondentes (Vitest + Supertest).
+- [x] CA06: Dado o `EmailService` falhando, quando faço sign-up com e-mail novo, então recebo 202 e a conta foi criada (Vitest + Supertest + PGlite).
+- [x] CA07: Dado a página `/auth/sign-up`, quando envio o formulário vazio ou com senha fraca, então vejo as mensagens de erro nos campos e nenhuma requisição é feita; e quando envio dados válidos com a API simulada respondendo 202, então vejo "Check your email" com o e-mail informado (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/auth/sign-up`, então não há rolagem horizontal e o formulário é operável só pelo teclado; e os comandos de `.docs/QA.md` passam (Playwright).
 
 ## Questões em aberto
 
