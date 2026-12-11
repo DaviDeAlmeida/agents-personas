@@ -24,4 +24,10 @@ export interface SessionRepository {
 
   /** Finds a session by token hash, whatever its state, with its account. */
   findByTokenHash(tokenHash: string): Promise<SessionWithAccount | null>;
+
+  /**
+   * Revokes one session, if it is still open. Returns whether it was revoked by this call, so a
+   * session already revoked keeps its original `revokedAt`.
+   */
+  revoke(sessionId: string, revokedAt: Date): Promise<boolean>;
 }

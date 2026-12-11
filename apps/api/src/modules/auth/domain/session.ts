@@ -23,9 +23,11 @@ export type SessionRejection = "unknown_token" | "revoked" | "expired";
 export function checkSession(
   session: SessionWithAccount | null,
   now: Date,
-): { valid: true; account: AccountProfile } | { valid: false; reason: SessionRejection } {
+):
+  | { valid: true; sessionId: string; account: AccountProfile }
+  | { valid: false; reason: SessionRejection } {
   if (!session) return { valid: false, reason: "unknown_token" };
   if (session.revokedAt) return { valid: false, reason: "revoked" };
   if (session.expiresAt.getTime() <= now.getTime()) return { valid: false, reason: "expired" };
-  return { valid: true, account: session.account };
+  return { valid: true, sessionId: session.sessionId, account: session.account };
 }

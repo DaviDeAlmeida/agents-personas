@@ -4,10 +4,10 @@ import { SESSION_REPOSITORY, type SessionRepository } from "../domain/session.re
 import { hashSessionToken } from "../domain/session-token.js";
 
 export type AuthenticationResult =
-  | { authenticated: true; account: AccountProfile }
+  | { authenticated: true; sessionId: string; account: AccountProfile }
   | { authenticated: false; reason: SessionRejection };
 
-/** Finds the account that owns a session token, if the session is valid (RN07). */
+/** Finds the session of a token and its account, if the session is valid (RN07). */
 @Injectable()
 export class AuthenticateSession {
   constructor(@Inject(SESSION_REPOSITORY) private readonly sessions: SessionRepository) {}
@@ -16,7 +16,7 @@ export class AuthenticateSession {
     const session = await this.sessions.findByTokenHash(hashSessionToken(token));
     const check = checkSession(session, new Date());
     return check.valid
-      ? { authenticated: true, account: check.account }
+      ? { authenticated: true, sessionId: check.sessionId, account: check.account }
       : { authenticated: false, reason: check.reason };
   }
 }

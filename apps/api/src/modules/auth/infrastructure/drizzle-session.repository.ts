@@ -45,4 +45,13 @@ export class DrizzleSessionRepository implements SessionRepository {
       .limit(1);
     return row ?? null;
   }
+
+  async revoke(sessionId: string, revokedAt: Date): Promise<boolean> {
+    const revoked = await this.db
+      .update(sessions)
+      .set({ revokedAt })
+      .where(and(eq(sessions.id, sessionId), isNull(sessions.revokedAt)))
+      .returning({ id: sessions.id });
+    return revoked.length > 0;
+  }
 }
