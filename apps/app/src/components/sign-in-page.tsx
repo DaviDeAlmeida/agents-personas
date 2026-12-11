@@ -112,15 +112,19 @@ export function SignInPage() {
               error={errors.email?.message}
               {...register("email")}
             />
-            {/* 008-forgot-password adds the "Forgot password?" link below this field. */}
-            <FormTextField
-              id="password"
-              label="Password"
-              type="password"
-              autoComplete="current-password"
-              error={errors.password?.message}
-              {...register("password")}
-            />
+            <div className="flex flex-col gap-2">
+              <FormTextField
+                id="password"
+                label="Password"
+                type="password"
+                autoComplete="current-password"
+                error={errors.password?.message}
+                {...register("password")}
+              />
+              <p className="text-right text-sm">
+                <TextLink to="/auth/forgot-password">Forgot password?</TextLink>
+              </p>
+            </div>
             {serverErrorKind === "unconfirmed" ? <EmailNotConfirmedAlert ref={alertRef} /> : null}
             {serverErrorKind && serverErrorKind !== "unconfirmed" ? (
               <Alert ref={alertRef} tabIndex={-1} variant="destructive" className="outline-none">
