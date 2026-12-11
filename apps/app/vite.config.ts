@@ -10,5 +10,8 @@ export default defineConfig({
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./vitest.setup.ts"],
+    // `npm run test` runs the API and APP suites at the same time (Turborepo). One worker per
+    // core oversubscribes the CPU and first renders exceed the Testing Library timeout.
+    maxWorkers: "33%",
   },
 });
