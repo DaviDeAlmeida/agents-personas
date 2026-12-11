@@ -69,17 +69,21 @@ Onda 5 (007, 008 e 010 em paralelo):
 
 ## Progresso
 
-| Spec                      | Onda | Subagente | Fase     | Tarefas | QA  | Commit | Observações |
-| ------------------------- | ---- | --------- | -------- | ------- | --- | ------ | ----------- |
-| `002-auth-base`           | 1    | -         | pendente | -       | -   | -      |             |
-| `003-email-service`       | 1    | -         | pendente | -       | -   | -      |             |
-| `004-sign-up`             | 2    | -         | pendente | -       | -   | -      |             |
-| `005-confirm-account`     | 3    | -         | pendente | -       | -   | -      |             |
-| `006-sign-in`             | 4    | -         | pendente | -       | -   | -      |             |
-| `007-sign-out`            | 5    | -         | pendente | -       | -   | -      |             |
-| `008-forgot-password`     | 5    | -         | pendente | -       | -   | -      |             |
-| `010-resend-confirmation` | 5    | -         | pendente | -       | -   | -      |             |
-| `009-reset-password`      | 6    | -         | pendente | -       | -   | -      |             |
+| Spec                      | Onda | Fase      | CAs | QA     | Commit    | Merge     | Observações                                                                                      |
+| ------------------------- | ---- | --------- | --- | ------ | --------- | --------- | ------------------------------------------------------------------------------------------------ |
+| `002-auth-base`           | 1    | integrada | 8/8 | 6/6 ok | `421e33a` | `7bd1a6e` | Não conseguiu gravar o progresso fora da worktree (isolamento).                                  |
+| `003-email-service`       | 1    | integrada | 8/8 | 6/6 ok | `28221ea` | `982986c` | Entregou o `DeferredTasks` (DT02). Conflito em `app.module.ts` resolvido na integração.          |
+| `004-sign-up`             | 2    | integrada | 8/8 | 6/6 ok | `d9642f9` | `77faffb` | Criou erro de validação (RN10), política de senha e layout público, reutilizados por 005 a 010.  |
+| `005-confirm-account`     | 3    | integrada | 8/8 | 6/6 ok | `9241dd3` | `55267e6` | Concorrência do consumo de token não exercitada entre conexões no PGlite (registrado no plano).  |
+| `006-sign-in`             | 4    | integrada | 8/8 | 6/6 ok | `cf5ce87` | `424326e` | Criou `redirectIfSignedIn`, `requireSession` e `mockSignedIn` para os E2E.                       |
+| `007-sign-out`            | 5    | integrada | 8/8 | 6/6 ok | `d51f634` | `a256a0b` | Guard passou a expor a sessão atual (`@CurrentSession()`).                                       |
+| `008-forgot-password`     | 5    | integrada | 8/8 | 6/6 ok | `4713ec3` | `54f61c7` | Interrompida por limite de uso da API depois do commit; retomada só para o push.                 |
+| `010-resend-confirmation` | 5    | integrada | 8/8 | 6/6 ok | `91fd188` | `be5e62a` | Conflitos em `auth.module.ts`, `sign-in-page.tsx` e `routeTree.gen.ts` resolvidos na integração. |
+| `009-reset-password`      | 6    | integrada | 8/8 | 6/6 ok | `c539672` | `8331c91` | Sem conflitos.                                                                                   |
+
+Correções do orquestrador no branch de integração: `5c93f65` (ignora `.claude/worktrees/`) e `9b16ec4` (limita os workers do Vitest a 33% dos núcleos; sem isso, a suíte combinada estourava os timeouts por saturação de CPU).
+
+QA final no branch de integração (`8331c91`): format, lint, check-types e build ok; `test` com 258 testes na API e 131 no APP, estável em 4 rodadas seguidas; `test:e2e` com 72 testes.
 
 ## Riscos
 
