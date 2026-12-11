@@ -57,6 +57,18 @@ export function currentPasswordField() {
     });
 }
 
+const LINK_TOKEN_MAX_LENGTH = 128;
+
+/** The token of an emailed single-use link (confirm-account, reset-password): 1 to 128 characters. */
+export function linkTokenField() {
+  return z
+    .string({ error: "Token is required." })
+    .min(1, { error: "Token is required." })
+    .max(LINK_TOKEN_MAX_LENGTH, {
+      error: `Token must be ${String(LINK_TOKEN_MAX_LENGTH)} characters or fewer.`,
+    });
+}
+
 /** RN04: a new password that follows the password policy. Never trimmed. */
 export function newPasswordField() {
   return z.string({ error: PASSWORD_MESSAGES.tooShort }).superRefine((password, ctx) => {

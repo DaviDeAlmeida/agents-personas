@@ -3,6 +3,7 @@ import { Alert, AlertDescription } from "@repo/ui/components/alert";
 import { Button } from "@repo/ui/components/button";
 import { CardContent, CardHeader } from "@repo/ui/components/card";
 import { FieldGroup } from "@repo/ui/components/field";
+import { getRouteApi } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
@@ -36,6 +37,8 @@ const MESSAGES: Record<Exclude<SignInErrorKind, "unconfirmed">, string> = {
   general: "Something went wrong. Please try again.",
 };
 
+const routeApi = getRouteApi("/auth/sign-in");
+
 function isSignInField(field: string): field is SignInField {
   return (FIELDS as readonly string[]).includes(field);
 }
@@ -49,6 +52,8 @@ function errorKind(error: unknown): SignInErrorKind {
 /** /auth/sign-in: signs in with email and password and goes to /app (006-sign-in). */
 export function SignInPage() {
   useDocumentTitle("Sign in");
+  // 009-reset-password: the success message after a password reset.
+  const { reset } = routeApi.useSearch();
   const signIn = useSignIn();
   const startSession = useStartSession();
   const alertRef = useRef<HTMLDivElement>(null);
@@ -104,6 +109,13 @@ export function SignInPage() {
         <h1 className="text-2xl font-semibold tracking-tight text-balance">Sign in</h1>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
+        {reset === "success" ? (
+          <Alert role="status" className="border-light-cyan bg-mint-cream">
+            <AlertDescription className="text-foreground">
+              Your password has been reset. Sign in with your new password.
+            </AlertDescription>
+          </Alert>
+        ) : null}
         <form noValidate onSubmit={(event) => void handleSubmit(onSubmit)(event)}>
           <FieldGroup>
             <FormTextField

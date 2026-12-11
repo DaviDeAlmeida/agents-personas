@@ -3,19 +3,11 @@ import { z } from "zod";
 import { Public } from "../../../shared/interface/http/public.decorator.js";
 import { ZodValidationPipe } from "../../../shared/interface/http/zod-validation.pipe.js";
 import { ConfirmAccount } from "../../application/confirm-account.use-case.js";
+import { linkTokenField } from "./auth-request-fields.js";
 import { InvalidLinkException } from "./invalid-link.exception.js";
 import { type SessionResponse, toSessionResponse } from "./session-response.js";
 
-const TOKEN_MAX_LENGTH = 128;
-
-export const confirmAccountBodySchema = z.object({
-  token: z
-    .string({ error: "Token is required." })
-    .min(1, { error: "Token is required." })
-    .max(TOKEN_MAX_LENGTH, {
-      error: `Token must be ${String(TOKEN_MAX_LENGTH)} characters or fewer.`,
-    }),
-});
+export const confirmAccountBodySchema = z.object({ token: linkTokenField() });
 
 export type ConfirmAccountBody = z.output<typeof confirmAccountBodySchema>;
 

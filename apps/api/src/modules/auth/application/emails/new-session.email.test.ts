@@ -1,4 +1,4 @@
-import { describeDevice, formatSignInTime, newSessionEmail } from "./new-session.email.js";
+import { describeDevice, formatUtcDateTime, newSessionEmail } from "./new-session.email.js";
 
 describe("describeDevice", () => {
   it.each([
@@ -38,12 +38,12 @@ describe("describeDevice", () => {
   });
 });
 
-describe("formatSignInTime", () => {
+describe("formatUtcDateTime", () => {
   it("writes the date and time in UTC, 24-hour", () => {
-    expect(formatSignInTime(new Date("2026-12-09T14:32:59.000Z"))).toBe(
+    expect(formatUtcDateTime(new Date("2026-12-09T14:32:59.000Z"))).toBe(
       "December 9, 2026 at 14:32 UTC",
     );
-    expect(formatSignInTime(new Date("2026-01-01T00:05:00.000Z"))).toBe(
+    expect(formatUtcDateTime(new Date("2026-01-01T00:05:00.000Z"))).toBe(
       "January 1, 2026 at 00:05 UTC",
     );
   });

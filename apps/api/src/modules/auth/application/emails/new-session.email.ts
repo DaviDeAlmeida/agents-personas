@@ -59,8 +59,8 @@ const TIME_FORMAT = new Intl.DateTimeFormat("en-US", {
   hourCycle: "h23",
 });
 
-/** "December 9, 2026 at 14:32 UTC". */
-export function formatSignInTime(date: Date): string {
+/** "December 9, 2026 at 14:32 UTC": the time of an account event in the auth emails. */
+export function formatUtcDateTime(date: Date): string {
   return `${DATE_FORMAT.format(date)} at ${TIME_FORMAT.format(date)} UTC`;
 }
 
@@ -78,7 +78,7 @@ export function newSessionEmail({
     heading: "New sign-in to your account",
     paragraphs: [
       `Hi ${firstName},`,
-      `Your Agents Personas account was signed in on ${formatSignInTime(signedInAt)}.`,
+      `Your Agents Personas account was signed in on ${formatUtcDateTime(signedInAt)}.`,
       `Device: ${describeDevice(userAgent)}.`,
       "Any other sessions were signed out.",
     ],
