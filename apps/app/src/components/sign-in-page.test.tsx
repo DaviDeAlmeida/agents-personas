@@ -267,4 +267,35 @@ describe("/auth/sign-in", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Sign in" })).toBeVisible();
     expect(router.state.location.pathname).toBe("/auth/sign-in");
   });
+
+  describe("after a password reset (009-reset-password)", () => {
+    const RESET_MESSAGE = "Your password has been reset. Sign in with your new password.";
+
+    it("shows the success status above the form", async () => {
+      renderApp("/auth/sign-in?reset=success");
+
+      const status = await screen.findByRole("status");
+      expect(status).toHaveTextContent(RESET_MESSAGE);
+      expect(status.compareDocumentPosition(field("Email"))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+
+    it.each([
+      ["opened directly", "/auth/sign-in"],
+      ["with another reset value", "/auth/sign-in?reset=other"],
+    ])("shows no success status when %s", async (_case, path) => {
+      renderApp(path);
+      await screen.findByRole("heading", { level: 1, name: "Sign in" });
+
+      expect(screen.queryByText(RESET_MESSAGE)).not.toBeInTheDocument();
+    });
+
+    it("still goes to /app with a valid session", async () => {
+      setSessionToken("valid-token");
+      fetchMock.mockResolvedValue(jsonResponse(200, USER));
+      const { router } = renderApp("/auth/sign-in?reset=success");
+
+      expect(await screen.findByRole("heading", { level: 1, name: "Home" })).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe("/app");
+    });
+  });
 });

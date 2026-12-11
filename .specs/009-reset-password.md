@@ -2,9 +2,9 @@
 
 | Campo         | Valor           |
 | ------------- | --------------- |
-| Status        | Pronta          |
+| Status        | Implementada    |
 | Criada em     | 2026-12-09      |
-| Atualizada em | 2026-12-09      |
+| Atualizada em | 2026-12-11      |
 | Módulos       | auth (API); APP |
 
 ## Contexto
@@ -147,14 +147,14 @@ Integração: `EmailService` de `003-email-service` (template `password-changed`
 
 ## Critérios de aceite
 
-- [ ] CA01: Dado uma conta confirmada com token `password_reset` válido, quando faço `POST /api/v1/auth/reset-password` com senhas válidas e iguais, então recebo 200, o sign-in funciona com a nova senha e falha com a antiga, o token tem `used_at` e o `EmailService` falso recebeu `password-changed` (Vitest + Supertest + PGlite).
-- [ ] CA02: Dado a conta com uma sessão aberta, quando redefino a senha, então o token dessa sessão recebe 401 em `GET /api/v1/auth/me` e nenhuma sessão nova é criada (Vitest + Supertest + PGlite).
-- [ ] CA03: Dado uma conta não confirmada com token válido, quando redefino a senha, então `email_confirmed_at` é preenchido e o sign-in com a nova senha responde 200 (Vitest + Supertest + PGlite).
-- [ ] CA04: Dado um token usado, um expirado, um desconhecido e um de `email_confirmation`, quando chamo o endpoint com cada um, então recebo 400 "Invalid or expired link" e a senha não muda (Vitest + Supertest + PGlite).
-- [ ] CA05: Dado senhas diferentes ou fora da política, quando chamo o endpoint, então recebo 400 no formato de validação e o token continua sem `used_at` (Vitest + Supertest + PGlite).
-- [ ] CA06: Dado a página com `?token=abc` e a API simulada respondendo 200, quando envio senhas válidas e iguais, então `sessionToken` sai do localStorage, vou para `/auth/sign-in` e vejo "Your password has been reset. Sign in with your new password." (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA07: Dado senhas diferentes, quando envio, então vejo "Passwords don't match." e nenhuma requisição é feita; e dado a URL sem `token` ou a API simulada respondendo 400 "Invalid or expired link", vejo "This link is invalid or has expired." com o link "Request a new link" (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/auth/reset-password?token=abc`, então não há rolagem horizontal e o formulário é operável só pelo teclado; e os comandos de `.docs/QA.md` passam (Playwright).
+- [x] CA01: Dado uma conta confirmada com token `password_reset` válido, quando faço `POST /api/v1/auth/reset-password` com senhas válidas e iguais, então recebo 200, o sign-in funciona com a nova senha e falha com a antiga, o token tem `used_at` e o `EmailService` falso recebeu `password-changed` (Vitest + Supertest + PGlite).
+- [x] CA02: Dado a conta com uma sessão aberta, quando redefino a senha, então o token dessa sessão recebe 401 em `GET /api/v1/auth/me` e nenhuma sessão nova é criada (Vitest + Supertest + PGlite).
+- [x] CA03: Dado uma conta não confirmada com token válido, quando redefino a senha, então `email_confirmed_at` é preenchido e o sign-in com a nova senha responde 200 (Vitest + Supertest + PGlite).
+- [x] CA04: Dado um token usado, um expirado, um desconhecido e um de `email_confirmation`, quando chamo o endpoint com cada um, então recebo 400 "Invalid or expired link" e a senha não muda (Vitest + Supertest + PGlite).
+- [x] CA05: Dado senhas diferentes ou fora da política, quando chamo o endpoint, então recebo 400 no formato de validação e o token continua sem `used_at` (Vitest + Supertest + PGlite).
+- [x] CA06: Dado a página com `?token=abc` e a API simulada respondendo 200, quando envio senhas válidas e iguais, então `sessionToken` sai do localStorage, vou para `/auth/sign-in` e vejo "Your password has been reset. Sign in with your new password." (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA07: Dado senhas diferentes, quando envio, então vejo "Passwords don't match." e nenhuma requisição é feita; e dado a URL sem `token` ou a API simulada respondendo 400 "Invalid or expired link", vejo "This link is invalid or has expired." com o link "Request a new link" (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/auth/reset-password?token=abc`, então não há rolagem horizontal e o formulário é operável só pelo teclado; e os comandos de `.docs/QA.md` passam (Playwright).
 
 ## Questões em aberto
 
