@@ -6,6 +6,7 @@ import { ConfirmAccount } from "./application/confirm-account.use-case.js";
 import { CreateSession } from "./application/create-session.use-case.js";
 import { IssueAccountConfirmation } from "./application/issue-account-confirmation.use-case.js";
 import { RequestPasswordReset } from "./application/request-password-reset.use-case.js";
+import { ResendAccountConfirmation } from "./application/resend-account-confirmation.use-case.js";
 import { SignIn } from "./application/sign-in.use-case.js";
 import { SignOut } from "./application/sign-out.use-case.js";
 import { SignUp } from "./application/sign-up.use-case.js";
@@ -21,6 +22,7 @@ import { BearerAuthGuard } from "./interface/http/bearer-auth.guard.js";
 import { ConfirmAccountController } from "./interface/http/confirm-account.controller.js";
 import { ForgotPasswordController } from "./interface/http/forgot-password.controller.js";
 import { MeController } from "./interface/http/me.controller.js";
+import { ResendConfirmationController } from "./interface/http/resend-confirmation.controller.js";
 import { SignInController } from "./interface/http/sign-in.controller.js";
 import { SignOutController } from "./interface/http/sign-out.controller.js";
 import { SignUpController } from "./interface/http/sign-up.controller.js";
@@ -32,6 +34,7 @@ import { SignUpController } from "./interface/http/sign-up.controller.js";
     ConfirmAccountController,
     ForgotPasswordController,
     MeController,
+    ResendConfirmationController,
     SignInController,
     SignOutController,
     SignUpController,
@@ -47,6 +50,7 @@ import { SignUpController } from "./interface/http/sign-up.controller.js";
     CreateSession,
     IssueAccountConfirmation,
     RequestPasswordReset,
+    ResendAccountConfirmation,
     SignIn,
     SignOut,
     SignUp,

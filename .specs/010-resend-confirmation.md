@@ -2,9 +2,9 @@
 
 | Campo         | Valor           |
 | ------------- | --------------- |
-| Status        | Pronta          |
+| Status        | Implementada    |
 | Criada em     | 2026-12-09      |
-| Atualizada em | 2026-12-09      |
+| Atualizada em | 2026-12-10      |
 | Módulos       | auth (API); APP |
 
 ## Contexto
@@ -135,14 +135,14 @@ Integração: `EmailService` de `003-email-service` (template `account-confirmat
 
 ## Critérios de aceite
 
-- [ ] CA01: Dado uma conta não confirmada com um token emitido, quando faço `POST /api/v1/auth/resend-confirmation` com o e-mail (com maiúsculas e espaços), então recebo 202 com a mensagem neutra, o token anterior foi apagado, existe um novo com validade de 24 h e o `EmailService` falso recebeu `account-confirmation` (Vitest + Supertest + PGlite).
-- [ ] CA02: Dado o novo link, quando confirmo com ele em `/api/v1/auth/confirm-account`, então recebo 200; e com o link anterior, recebo 400 (Vitest + Supertest + PGlite).
-- [ ] CA03: Dado uma conta confirmada e, separadamente, um e-mail sem conta, quando faço o pedido, então recebo a mesma resposta 202, nenhum token é gravado e nenhum e-mail é enviado (Vitest + Supertest + PGlite).
-- [ ] CA04: Dado o `EmailService` lento ou falhando, quando faço o pedido para conta não confirmada, então a resposta 202 chega sem esperar o envio (Vitest + Supertest + PGlite).
-- [ ] CA05: Dado a página com a API simulada respondendo 202, quando envio um e-mail, então vejo "Check your email" com o e-mail informado; e com e-mail vazio ou inválido, vejo o erro no campo sem requisição (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA06: Dado o estado de link inválido de `/auth/confirm-account`, quando ativo "Request a new link", então vou para `/auth/resend-confirmation` (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA07: Dado o aviso de conta não confirmada em `/auth/sign-in` com `ada@example.com` digitado, quando ativo "Resend confirmation email", então vou para `/auth/resend-confirmation` com o campo preenchido com `ada@example.com` e a URL sem o e-mail; e com sessão válida, abrir a página leva a `/app` (Vitest + Testing Library e Playwright com `page.route`).
-- [ ] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/auth/resend-confirmation`, então não há rolagem horizontal e o formulário é operável só pelo teclado; e os comandos de `.docs/QA.md` passam (Playwright).
+- [x] CA01: Dado uma conta não confirmada com um token emitido, quando faço `POST /api/v1/auth/resend-confirmation` com o e-mail (com maiúsculas e espaços), então recebo 202 com a mensagem neutra, o token anterior foi apagado, existe um novo com validade de 24 h e o `EmailService` falso recebeu `account-confirmation` (Vitest + Supertest + PGlite).
+- [x] CA02: Dado o novo link, quando confirmo com ele em `/api/v1/auth/confirm-account`, então recebo 200; e com o link anterior, recebo 400 (Vitest + Supertest + PGlite).
+- [x] CA03: Dado uma conta confirmada e, separadamente, um e-mail sem conta, quando faço o pedido, então recebo a mesma resposta 202, nenhum token é gravado e nenhum e-mail é enviado (Vitest + Supertest + PGlite).
+- [x] CA04: Dado o `EmailService` lento ou falhando, quando faço o pedido para conta não confirmada, então a resposta 202 chega sem esperar o envio (Vitest + Supertest + PGlite).
+- [x] CA05: Dado a página com a API simulada respondendo 202, quando envio um e-mail, então vejo "Check your email" com o e-mail informado; e com e-mail vazio ou inválido, vejo o erro no campo sem requisição (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA06: Dado o estado de link inválido de `/auth/confirm-account`, quando ativo "Request a new link", então vou para `/auth/resend-confirmation` (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA07: Dado o aviso de conta não confirmada em `/auth/sign-in` com `ada@example.com` digitado, quando ativo "Resend confirmation email", então vou para `/auth/resend-confirmation` com o campo preenchido com `ada@example.com` e a URL sem o e-mail; e com sessão válida, abrir a página leva a `/app` (Vitest + Testing Library e Playwright com `page.route`).
+- [x] CA08: Dado larguras de 360 px, 768 px e 1280 px, quando abro `/auth/resend-confirmation`, então não há rolagem horizontal e o formulário é operável só pelo teclado; e os comandos de `.docs/QA.md` passam (Playwright).
 
 ## Questões em aberto
 

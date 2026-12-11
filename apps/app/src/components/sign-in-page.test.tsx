@@ -143,6 +143,36 @@ describe("/auth/sign-in", () => {
     expect(field("Email")).toHaveValue("ada@example.com");
   });
 
+  it("links the notice to /auth/resend-confirmation with the typed email, outside the URL (010 CA07)", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(403, NOT_CONFIRMED));
+    const { router } = await renderSignIn();
+    fill("ada@example.com", "Analytical1!");
+    fireEvent.click(submitButton());
+    const notice = await screen.findByRole("alert");
+
+    fireEvent.click(within(notice).getByRole("link", { name: "Resend confirmation email" }));
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Resend confirmation email" }),
+    ).toBeInTheDocument();
+    expect(field("Email")).toHaveValue("ada@example.com");
+    expect(router.state.location.href).toBe("/auth/resend-confirmation");
+  });
+
+  it("links the notice with the email as it is typed now", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(403, NOT_CONFIRMED));
+    await renderSignIn();
+    fill("ada@example.com", "Analytical1!");
+    fireEvent.click(submitButton());
+    const notice = await screen.findByRole("alert");
+    fireEvent.change(field("Email"), { target: { value: "grace@example.com" } });
+
+    fireEvent.click(within(notice).getByRole("link", { name: "Resend confirmation email" }));
+
+    await screen.findByRole("heading", { level: 1, name: "Resend confirmation email" });
+    expect(field("Email")).toHaveValue("grace@example.com");
+  });
+
   it.each([
     ["a network failure", () => Promise.reject(new TypeError("Failed to fetch"))],
     ["a server error", () => Promise.resolve(jsonResponse(500, { statusCode: 500 }))],

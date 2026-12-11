@@ -15,6 +15,7 @@ import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AuthConfirmAccountRouteImport } from './routes/auth/confirm-account'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
+import { Route as AuthResendConfirmationRouteImport } from './routes/auth/resend-confirmation'
 import { Route as AuthSignInRouteImport } from './routes/auth/sign-in'
 import { Route as AuthSignUpRouteImport } from './routes/auth/sign-up'
 
@@ -48,6 +49,11 @@ const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => AuthRouteRoute,
 } as any)
+const AuthResendConfirmationRoute = AuthResendConfirmationRouteImport.update({
+  id: '/resend-confirmation',
+  path: '/resend-confirmation',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
 const AuthSignInRoute = AuthSignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRouteRouteWithChildren
   '/auth/confirm-account': typeof AuthConfirmAccountRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/resend-confirmation': typeof AuthResendConfirmationRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
   '/app/': typeof AppIndexRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRouteRouteWithChildren
   '/auth/confirm-account': typeof AuthConfirmAccountRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/resend-confirmation': typeof AuthResendConfirmationRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
   '/app': typeof AppIndexRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRouteRouteWithChildren
   '/auth/confirm-account': typeof AuthConfirmAccountRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/resend-confirmation': typeof AuthResendConfirmationRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
   '/app/': typeof AppIndexRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/auth/confirm-account'
     | '/auth/forgot-password'
+    | '/auth/resend-confirmation'
     | '/auth/sign-in'
     | '/auth/sign-up'
     | '/app/'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/auth/confirm-account'
     | '/auth/forgot-password'
+    | '/auth/resend-confirmation'
     | '/auth/sign-in'
     | '/auth/sign-up'
     | '/app'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/auth/confirm-account'
     | '/auth/forgot-password'
+    | '/auth/resend-confirmation'
     | '/auth/sign-in'
     | '/auth/sign-up'
     | '/app/'
@@ -171,6 +183,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthForgotPasswordRouteImport
       parentRoute: typeof AuthRouteRoute
     }
+    '/auth/resend-confirmation': {
+      id: '/auth/resend-confirmation'
+      path: '/resend-confirmation'
+      fullPath: '/auth/resend-confirmation'
+      preLoaderRoute: typeof AuthResendConfirmationRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
     '/auth/sign-in': {
       id: '/auth/sign-in'
       path: '/sign-in'
@@ -203,6 +222,7 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 interface AuthRouteRouteChildren {
   AuthConfirmAccountRoute: typeof AuthConfirmAccountRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
+  AuthResendConfirmationRoute: typeof AuthResendConfirmationRoute
   AuthSignInRoute: typeof AuthSignInRoute
   AuthSignUpRoute: typeof AuthSignUpRoute
 }
@@ -210,6 +230,7 @@ interface AuthRouteRouteChildren {
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthConfirmAccountRoute: AuthConfirmAccountRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
+  AuthResendConfirmationRoute: AuthResendConfirmationRoute,
   AuthSignInRoute: AuthSignInRoute,
   AuthSignUpRoute: AuthSignUpRoute,
 }
