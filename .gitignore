@@ -40,6 +40,9 @@ yarn-error.log*
 # Claude Code: links locais para .agents/skills (ver .docs/SKILLS.md)
 .claude/skills/
 
+# Claude Code: worktrees dos subagentes (orchestrate-me)
+.claude/worktrees/
+
 # orchestrate-me: progresso local dos subagentes
 .orchestration/
 
